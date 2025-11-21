@@ -11,9 +11,135 @@
   <meta property="og:description" content="India's first triple cask single malt. Discover awards, story and contact." />
   <meta name="twitter:card" content="summary_large_image" />
 
-  <link rel="stylesheet" href="css/style.css">
+  <style>
+  :root{
+    --bg:#0b1020;
+    --card:#0f1724;
+    --muted:#9aa3b2;
+    --accent:#d1b16b;
+    --accent-2:#8fbde6;
+    --glass: rgba(255,255,255,0.04);
+    --white:#ffffff;
+  }
+  /* Reset / base */
+  *{box-sizing:border-box}
+  html,body{height:100%}
+  body{
+    margin:0;
+    font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial;
+    background:linear-gradient(180deg,var(--bg),#081023 120%);
+    color:#e6eef8;
+    -webkit-font-smoothing:antialiased;
+    -moz-osx-font-smoothing:grayscale;
+    line-height:1.45;
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+  }
+
+  /* Header */
+  .site-header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:14px 16px;
+    max-width:1200px;
+    margin:0 auto;
+    width:100%;
+  }
+  .logo-desktop{height:40px}
+  .nav{display:none}
+  @media(min-width:900px){
+    .nav{display:block}
+    .hamburger{display:none}
+  }
+
+  /* HERO / PRODUCT */
+  .product-hero{padding:16px 16px 28px;max-width:980px;margin:0 auto;background:linear-gradient(180deg,rgba(255,255,255,0.02),transparent)}
+  .hero-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+  .logo-hero{height:32px}
+  .product-visual{display:flex;justify-content:center;align-items:center;margin:6px 0 12px}
+  .product-image-wrap{width:78%;max-width:360px;position:relative}
+  .product-bottle{width:100%;height:auto;display:block;border-radius:8px;box-shadow:0 18px 50px rgba(2,6,23,0.5);transform:translateY(-6px);background:#fff}
+  .product-shadow{position:absolute;left:50%;transform:translateX(-50%);bottom:-10px;width:70%;height:26px;background:radial-gradient(ellipse at center, rgba(0,0,0,0.45) 0%, rgba(0,0,0,0) 70%);border-radius:50%}
+  .product-meta{padding:6px 0}
+  .product-title{font-size:1.18rem;margin:6px 0;color:var(--accent);letter-spacing:1px}
+  .product-title .muted{display:block;color:#d0ccd0;font-size:0.85rem;margin-top:6px}
+  .product-sub{color:#bfc9d3;margin:8px 0;font-weight:600}
+  .product-desc{color:#9aa3b2;margin-bottom:12px}
+  .product-cta .btn{margin-right:12px}
+
+  /* AWARDS */
+  .awards{padding:18px 16px;max-width:980px;margin:20px auto}
+  .section-title{color:var(--accent);text-align:center;margin-bottom:12px;font-weight:700}
+  .awards-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+  .award{background:transparent;padding:8px;border-radius:8px;text-align:center;color:#c9ccd2}
+  .award img{width:86px;height:86px;object-fit:contain;margin:0 auto 8px;display:block}
+  .award figcaption strong{display:block;color:#eee}
+  .award figcaption span{display:block;color:#9da6b0;font-size:0.85rem;margin-top:6px}
+  @media(min-width:720px){ .awards-grid{grid-template-columns:repeat(4,1fr)} }
+
+  /* ABOUT / CONTACT */
+  .section{max-width:1200px;margin:26px auto;padding:0 16px}
+  .about p{color:var(--muted)}
+  .contact-form{display:flex;flex-direction:column;gap:10px;max-width:640px}
+  .contact-form input, .contact-form textarea{padding:12px;border-radius:8px;border:none;background:var(--glass);color:#e9f2ff}
+  .contact-form button{width:160px;padding:10px;border-radius:8px;border:none;background:var(--accent);color:#081023;font-weight:700}
+
+  /* FOOTER */
+  .site-footer{text-align:center;color:var(--muted);padding:18px 16px}
+
+  /* BUTTONS */
+  .btn{display:inline-block;padding:10px 14px;border-radius:8px;text-decoration:none;font-weight:700}
+  .btn.primary{background:var(--accent);color:#081023}
+  .btn.ghost{background:transparent;color:var(--white);border:1px solid rgba(255,255,255,0.06)}
+
+  /* HAMBURGER */
+  .hamburger{position:fixed;right:14px;top:12px;z-index:9999;background:transparent;border:none;padding:8px;width:44px;height:44px;border-radius:8px;display:flex;flex-direction:column;justify-content:center;gap:4px;align-items:center}
+  .hamburger .bar{width:22px;height:2px;background:#111;border-radius:2px;display:block;transition:all .22s}
+  @media(min-width:900px){ .hamburger{display:none} }
+
+  /* MOBILE MENU */
+  .mobile-menu{position:fixed;right:0;top:0;bottom:0;width:92%;max-width:420px;background:#1a1515;color:#fff;transform:translateX(102%);transition:transform .34s cubic-bezier(.2,.9,.3,1);z-index:9998;padding:22px 18px;box-shadow:-20px 0 50px rgba(6,6,6,.6)}
+  .mobile-menu.open{transform:translateX(0)}
+  .menu-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
+  .brand-small img{height:36px}
+  .menu-close{background:transparent;border:none;color:#fff;font-size:20px}
+  .menu-list{list-style:none;padding:0;margin:8px 0;display:flex;flex-direction:column;gap:12px}
+  .menu-list a, .menu-list button{color:#fff;text-decoration:none;background:none;border:none;text-align:left;font-weight:600;padding:12px 6px;border-bottom:1px solid rgba(255,255,255,.05);font-size:1rem}
+  .menu-list button.menu-expander:after{float:right}
+
+  /* QUICK ACTION (bottom-left) */
+  .quick-action{position:fixed;left:14px;bottom:14px;width:54px;height:54px;border-radius:50%;background:#0b84ff;color:#fff;border:none;box-shadow:0 10px 28px rgba(3,83,179,0.28);z-index:900}
+  .quick-action:active{transform:scale(.96)}
+
+  /* LOGIN PANEL */
+  .login-toggle{
+    position:fixed; right:18px; bottom:18px; width:64px; height:64px; border-radius:16px; border:none;
+    background:linear-gradient(180deg,var(--accent),#b08945); color:#081023; font-size:22px;
+    display:flex; align-items:center; justify-content:center; z-index:120; cursor:pointer; box-shadow:0 12px 36px rgba(0,0,0,0.45);
+  }
+  .login-panel{position:fixed; right:18px; bottom:18px; z-index:110; pointer-events:none; display:flex; align-items:flex-end; justify-content:flex-end}
+  .panel-inner{width:360px;max-width:92vw;padding:18px;border-radius:14px;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01)); transform-origin:100% 100%; transform: translateY(10px) scale(.18); opacity:0; transition:transform .48s cubic-bezier(.175,.885,.32,1),opacity .22s}
+  .login-panel.open .panel-inner{transform:translateY(0) scale(1);opacity:1;pointer-events:auto}
+  .panel-inner .close{position:absolute;right:10px;top:10px;background:transparent;border:none;color:var(--muted);font-size:16px}
+  .login-message{min-height:1.6rem;color:var(--accent);font-size:0.95rem;margin-top:6px}
+
+  /* Accessibility skip link */
+  .skip{position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden}
+  .skip:focus{left:8px;top:8px;width:auto;height:auto;background:#fff;color:#000;padding:8px;border-radius:6px}
+
+  /* Responsive tweaks */
+  @media (max-width:520px){
+    .product-title{font-size:1.05rem}
+    .product-bottle{transform:translateY(-2px)}
+    .hero-head{padding:6px 0}
+  }
+  </style>
 </head>
 <body>
+
+  <a class="skip" href="#content">Skip to content</a>
 
   <!-- Mobile hamburger + slide menu -->
   <button id="hamburger" aria-label="Open menu" class="hamburger" aria-controls="mobile-menu" aria-expanded="false">
@@ -23,7 +149,7 @@
   <nav id="mobile-menu" class="mobile-menu" aria-hidden="true">
     <div class="menu-top">
       <div class="brand-small">
-        <!-- Place a white logo at images/logo-white.png -->
+        <!-- Put images/logo-white.png -->
         <img src="images/logo-white.png" alt="Logo" />
       </div>
       <button id="menu-close" class="menu-close" aria-label="Close menu">✕</button>
@@ -49,9 +175,8 @@
     </div>
 
     <nav class="nav" aria-label="Main navigation">
-      <a href="#projects">Projects</a>
-      <a href="#about">About</a>
-      <a href="#resume">Resume</a>
+      <a href="#awards">Awards</a>
+      <a href="#story">Story</a>
       <a href="#contact">Contact</a>
     </nav>
   </header>
@@ -61,7 +186,6 @@
     <section class="product-hero" id="product">
       <div class="hero-head">
         <img src="images/logo-dark.png" alt="Logo" class="logo-hero">
-        <!-- hamburger also present but hidden on larger screens -->
       </div>
 
       <div class="product-visual">
@@ -84,32 +208,32 @@
     </section>
 
     <!-- AWARDS GRID -->
-    <section id="awards" class="awards">
-      <h2 class="section-title">Awards and Recognitions</h2>
-      <div class="awards-grid">
-        <figure class="award">
+    <section id="awards" class="awards" aria-labelledby="awards-title">
+      <h2 id="awards-title" class="section-title">Awards and Recognitions</h2>
+      <div class="awards-grid" role="list">
+        <figure class="award" role="listitem">
           <img src="images/award1.jpg" alt="Vinepair 2024" loading="lazy">
           <figcaption><strong>Vinepair 2024</strong><span>Best 'New World' Whiskey 2024</span></figcaption>
         </figure>
 
-        <figure class="award">
+        <figure class="award" role="listitem">
           <img src="images/award2.jpg" alt="Tokyo Gold" loading="lazy">
           <figcaption><strong>Gold Winner</strong><span>Tokyo Whisky Competition 2023</span></figcaption>
         </figure>
 
-        <figure class="award">
+        <figure class="award" role="listitem">
           <img src="images/award3.jpg" alt="International Spirits" loading="lazy">
           <figcaption><strong>Gold</strong><span>International Spirits Challenge 2022</span></figcaption>
         </figure>
 
-        <figure class="award">
+        <figure class="award" role="listitem">
           <img src="images/award4.jpg" alt="World Whiskies" loading="lazy">
           <figcaption><strong>Category Winner</strong><span>World Whiskies Awards 2022</span></figcaption>
         </figure>
       </div>
     </section>
 
-    <!-- ABOUT / STORY (simple) -->
+    <!-- ABOUT / STORY -->
     <section id="story" class="section about">
       <h3>Our Story</h3>
       <p>Crafted from hand-selected barley and matured in three distinct casks, Indri Single Malt represents the intersection of traditional methods and modern finesse. Small-batch production ensures focus on quality, not quantity.</p>
@@ -131,6 +255,69 @@
         <button class="btn primary" type="submit">Send</button>
       </form>
     </section>
+<!-- ===========================
+     VIDEO LIBRARY & UPLOAD UI
+     Client-side prototype: upload, edit, delete, preview, download
+     =========================== -->
+<section id="video-app" class="section" aria-labelledby="video-title">
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+    <h3 id="video-title">Videos</h3>
+    <div style="display:flex;gap:8px;align-items:center">
+      <label for="profile-pick" style="display:flex;align-items:center;gap:8px;cursor:pointer;">
+        <img id="profile-preview" src="" alt="Profile" style="width:36px;height:36px;border-radius:50%;object-fit:cover;border:2px solid rgba(255,255,255,0.06)" />
+        <span style="color:var(--muted);font-weight:600">Profile</span>
+      </label>
+      <input id="profile-pick" type="file" accept="image/*" style="display:none">
+      <button id="open-upload" class="btn primary" style="padding:8px 12px">Upload Video</button>
+    </div>
+  </div>
+
+  <!-- Upload Modal -->
+  <div id="upload-modal" style="display:none;position:fixed;left:0;top:0;right:0;bottom:0;background:rgba(2,6,23,0.6);z-index:9999;align-items:center;justify-content:center;">
+    <form id="upload-form" style="width:92%;max-width:720px;background:var(--card);padding:16px;border-radius:10px;color:#fff;">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+        <strong>Upload video</strong>
+        <button type="button" id="upload-close" aria-label="Close" style="background:transparent;border:none;color:#fff;font-size:18px">✕</button>
+      </div>
+      <label style="font-size:0.9rem;color:var(--muted)">Video file (mp4)</label>
+      <input id="video-file" type="file" accept="video/*" required style="margin:8px 0">
+      <label style="font-size:0.9rem;color:var(--muted)">Thumbnail (optional)</label>
+      <input id="thumb-file" type="file" accept="image/*" style="margin:8px 0">
+      <label style="font-size:0.9rem;color:var(--muted)">Title</label>
+      <input id="video-title-input" type="text" required style="width:100%;padding:10px;border-radius:8px;margin:8px 0;border:none;background:var(--glass);color:#fff">
+      <label style="font-size:0.9rem;color:var(--muted)">Description</label>
+      <textarea id="video-desc" rows="3" style="width:100%;padding:10px;border-radius:8px;margin:8px 0;border:none;background:var(--glass);color:#fff"></textarea>
+
+      <div style="display:flex;gap:8px;align-items:center">
+        <button id="upload-start" class="btn primary" type="submit">Upload</button>
+        <button id="upload-cancel" type="button" class="btn ghost">Cancel</button>
+        <div id="upload-progress" style="flex:1;height:8px;background:rgba(255,255,255,0.04);border-radius:6px;overflow:hidden;display:none">
+          <div id="upload-bar" style="height:100%;width:0;background:var(--accent);transition:width .2s"></div>
+        </div>
+      </div>
+    </form>
+  </div>
+
+  <!-- Video library grid -->
+  <div id="videos-grid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:12px">
+    <!-- cards inserted here -->
+  </div>
+</section>
+
+<!-- Video player modal -->
+<div id="player-modal" style="display:none;position:fixed;left:0;top:0;right:0;bottom:0;background:rgba(2,6,23,0.85);z-index:10000;align-items:center;justify-content:center;padding:18px;">
+  <div style="width:100%;max-width:980px;background:#000;border-radius:10px;padding:12px;position:relative;">
+    <button id="player-close" style="position:absolute;right:10px;top:10px;background:transparent;border:none;color:#fff;font-size:20px">✕</button>
+    <video id="player-video" controls style="width:100%;height:auto;background:#000;max-height:70vh;border-radius:6px"></video>
+    <h4 id="player-title" style="color:#fff;margin:10px 0 6px"></h4>
+    <p id="player-desc" style="color:var(--muted);margin:0 0 8px"></p>
+    <div style="display:flex;gap:8px;align-items:center">
+      <a id="download-link" class="btn ghost" download>Download</a>
+      <button id="player-edit" class="btn ghost">Edit</button>
+      <button id="player-delete" class="btn ghost">Delete</button>
+    </div>
+  </div>
+</div>
   </main>
 
   <footer class="site-footer">
@@ -157,7 +344,7 @@
         <input id="login-email" name="email" type="email" placeholder="you@example.com" required>
         <label for="login-password">Password</label>
         <input id="login-password" name="password" type="password" placeholder="••••••" required minlength="6">
-        <div class="actions">
+        <div class="actions" style="display:flex;gap:8px;margin-top:8px;">
           <button type="submit" class="submit btn primary">Sign in</button>
           <button type="button" id="demo-login" class="ghost btn">Demo</button>
         </div>
@@ -167,6 +354,405 @@
     <div class="panel-shadow" aria-hidden="true"></div>
   </div>
 
-  <script src="js/main.js"></script>
+  <script>
+  // Single-file JS: menu, quick action, login panel, basic form handling
+  (function () {
+    const $ = s => document.querySelector(s);
+    const $$ = s => Array.from(document.querySelectorAll(s));
+
+    // Menu
+    const hamburger = $('#hamburger');
+    const mobileMenu = $('#mobile-menu');
+    const menuClose = $('#menu-close');
+
+    function openMenu() {
+      if (!mobileMenu) return;
+      mobileMenu.classList.add('open');
+      mobileMenu.setAttribute('aria-hidden','false');
+      hamburger && hamburger.setAttribute('aria-expanded','true');
+      document.body.style.overflow = 'hidden';
+    }
+    function closeMenu() {
+      if (!mobileMenu) return;
+      mobileMenu.classList.remove('open');
+      mobileMenu.setAttribute('aria-hidden','true');
+      hamburger && hamburger.setAttribute('aria-expanded','false');
+      document.body.style.overflow = '';
+    }
+
+    hamburger && hamburger.addEventListener('click', ()=> {
+      if (mobileMenu.classList.contains('open')) closeMenu(); else openMenu();
+    });
+    menuClose && menuClose.addEventListener('click', closeMenu);
+
+    // Expose closeMenu for inline onclick links
+    window.closeMenu = closeMenu;
+
+    // Menu expanders
+    $$('.menu-expander').forEach(btn=>{
+      btn.addEventListener('click', ()=>{
+        btn.classList.toggle('active');
+        const next = btn.nextElementSibling;
+        if (next && next.tagName === 'UL') next.classList.toggle('open');
+      });
+    });
+
+    // Quick action
+    const quick = $('#quick-action');
+    quick && quick.addEventListener('click', ()=> location.href = '#contact');
+
+    // Year filler
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Login panel
+    const toggle = $('#login-toggle');
+    const panel = $('#login-panel');
+    const panelInner = panel && panel.querySelector('.panel-inner');
+    const loginClose = $('#login-close');
+    const loginForm = $('#login-form');
+    const loginMsg = $('#login-message');
+    const demoBtn = $('#demo-login');
+    let loginOpen = false;
+
+    function openLogin() {
+      if (!panel) return;
+      panel.classList.add('open');
+      toggle && toggle.setAttribute('aria-expanded','true');
+      panel.setAttribute('aria-hidden','false');
+      setTimeout(()=>panel.querySelector('input')?.focus(), 260);
+      loginOpen = true;
+    }
+    function closeLogin() {
+      if (!panel) return;
+      panel.classList.remove('open');
+      toggle && toggle.setAttribute('aria-expanded','false');
+      panel.setAttribute('aria-hidden','true');
+      panelInner && panelInner.classList.remove('success');
+      toggle && toggle.focus();
+      loginOpen = false;
+    }
+
+    toggle && toggle.addEventListener('click', ()=> loginOpen ? closeLogin() : openLogin());
+    loginClose && loginClose.addEventListener('click', closeLogin);
+    document.addEventListener('keydown', (e)=> { if (e.key === 'Escape' && loginOpen) closeLogin(); });
+
+    if (loginForm) {
+      loginForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        if (!loginMsg) return;
+        loginMsg.textContent = '';
+        const email = loginForm.email?.value?.trim() || '';
+        const pass = loginForm.password?.value || '';
+
+        if (!email) return loginMsg.textContent = 'Enter email';
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return loginMsg.textContent = 'Enter a valid email';
+        if (!pass || pass.length < 6) return loginMsg.textContent = 'Password must be at least 6 characters';
+
+        loginForm.querySelector('.submit').disabled = true;
+        loginMsg.textContent = 'Signing in…';
+
+        setTimeout(()=> {
+          loginMsg.textContent = 'Welcome back!';
+          panelInner && panelInner.classList.add('success');
+          setTimeout(()=> {
+            loginForm.reset();
+            loginForm.querySelector('.submit').disabled = false;
+            loginMsg.textContent = '';
+            closeLogin();
+          }, 650);
+        }, 800);
+      });
+    }
+
+    demoBtn && demoBtn.addEventListener('click', ()=> {
+      if (!loginForm) return;
+      loginForm.email.value = 'demo@local';
+      loginForm.password.value = 'demopass';
+      loginForm.querySelector('.submit')?.animate([{ transform: 'scale(1)' }, { transform: 'scale(1.06)' }, { transform: 'scale(1)' }], { duration: 300 });
+      setTimeout(()=> loginForm.dispatchEvent(new Event('submit', { cancelable: true })), 260);
+    });
+
+    // Contact form notice (let HTML submit)
+    const contactForm = $('#contact-form');
+    if (contactForm) {
+      contactForm.addEventListener('submit', (e)=> {
+        // optionally show small toast before actual submit
+        setTimeout(()=> { try { alert('Message submitted (Formspree endpoint).'); } catch (err) {} }, 180);
+      });
+    }
+
+  })();
+  </script>
+<script>
+// VIDEO APP CLIENT-SIDE PROTOTYPE
+(function(){
+  // utilities
+  const $ = s => document.querySelector(s);
+  const $$ = s => Array.from(document.querySelectorAll(s));
+
+  // Elements
+  const openUpload = $('#open-upload');
+  const uploadModal = $('#upload-modal');
+  const uploadClose = $('#upload-close');
+  const uploadCancel = $('#upload-cancel');
+  const uploadForm = $('#upload-form');
+  const videoFileInput = $('#video-file');
+  const thumbInput = $('#thumb-file');
+  const titleInput = $('#video-title-input');
+  const descInput = $('#video-desc');
+  const uploadProgress = $('#upload-progress');
+  const uploadBar = $('#upload-bar');
+  const videosGrid = $('#videos-grid');
+
+  const playerModal = $('#player-modal');
+  const playerClose = $('#player-close');
+  const playerVideo = $('#player-video');
+  const playerTitle = $('#player-title');
+  const playerDesc = $('#player-desc');
+  const downloadLink = $('#download-link');
+  const playerEdit = $('#player-edit');
+  const playerDelete = $('#player-delete');
+
+  const profilePick = $('#profile-pick');
+  const profilePreview = $('#profile-preview');
+
+  // persistent store: localStorage key
+  const STORE_KEY = 'video_app_store_v1';
+  let store = JSON.parse(localStorage.getItem(STORE_KEY) || '[]'); // array of video objects
+
+  // load profile pic from localStorage
+  const profileData = localStorage.getItem('video_profile_pic');
+  if(profileData) profilePreview.src = profileData;
+  else profilePreview.src = 'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="120" height="120"><rect width="100%" height="100%" fill="%230b1020"/><text x="50%" y="55%" fill="%23fff" font-size="40" font-family="Arial" dominant-baseline="middle" text-anchor="middle">👤</text></svg>';
+
+  profilePick && profilePick.addEventListener('change', async (e)=>{
+    const f = e.target.files && e.target.files[0];
+    if(!f) return;
+    // small preview using FileReader
+    const data = await fileToDataURL(f);
+    profilePreview.src = data;
+    localStorage.setItem('video_profile_pic', data);
+  });
+
+  // helpers
+  function fileToDataURL(file){
+    return new Promise((res, rej)=>{
+      const r = new FileReader();
+      r.onload = () => res(r.result);
+      r.onerror = rej;
+      r.readAsDataURL(file);
+    });
+  }
+
+  function saveStore(){
+    localStorage.setItem(STORE_KEY, JSON.stringify(store));
+  }
+
+  // render grid
+  function renderGrid(){
+    videosGrid.innerHTML = '';
+    if(store.length === 0){
+      videosGrid.innerHTML = '<div style="color:var(--muted);padding:12px">No videos yet. Use Upload to add one.</div>';
+      return;
+    }
+    store.forEach((v, idx)=>{
+      const thumb = v.thumb || v.preview || '';
+      const card = document.createElement('article');
+      card.className = 'project-card';
+      card.style.background = 'var(--card)';
+      card.style.padding = '10px';
+      card.style.borderRadius = '10px';
+      card.style.cursor = 'pointer';
+      card.innerHTML = `
+        <div style="height:140px;overflow:hidden;border-radius:8px;display:flex;align-items:center;justify-content:center;background:#000">
+          ${ thumb ? `<img src="${thumb}" alt="${escapeHtml(v.title)}" style="width:100%;height:100%;object-fit:cover">` : `<video src="${v.preview}" style="width:100%;height:100%;object-fit:cover" muted playsinline></video>`}
+        </div>
+        <h4 style="margin:8px 0 4px;color:#fff">${escapeHtml(v.title)}</h4>
+        <p style="margin:0;color:var(--muted);font-size:0.92rem;height:36px;overflow:hidden">${escapeHtml(v.description||'')}</p>
+        <div style="display:flex;gap:8px;margin-top:8px">
+          <button class="btn ghost view-btn" data-idx="${idx}">View</button>
+          <button class="btn ghost edit-btn" data-idx="${idx}">Edit</button>
+          <button class="btn ghost del-btn" data-idx="${idx}">Delete</button>
+        </div>
+      `;
+      videosGrid.appendChild(card);
+
+      // start thumbnail video playback for preview when available
+      const vid = card.querySelector('video');
+      if(vid){
+        vid.addEventListener('mouseenter', ()=> vid.play());
+        vid.addEventListener('mouseleave', ()=> { vid.pause(); vid.currentTime = 0; });
+      }
+    });
+
+    // wire up buttons
+    $$('.view-btn').forEach(b => b.addEventListener('click', (e)=>{
+      const i = Number(b.getAttribute('data-idx'));
+      openPlayer(i);
+    }));
+    $$('.edit-btn').forEach(b => b.addEventListener('click', (e)=>{
+      const i = Number(b.getAttribute('data-idx'));
+      openEdit(i);
+    }));
+    $$('.del-btn').forEach(b => b.addEventListener('click', (e)=>{
+      const i = Number(b.getAttribute('data-idx'));
+      if(confirm('Delete this video?')){ store.splice(i,1); saveStore(); renderGrid(); }
+    }));
+  }
+
+  // open player for index
+  function openPlayer(i){
+    const item = store[i];
+    if(!item) return alert('Item not found');
+    playerVideo.src = item.preview;
+    playerTitle.textContent = item.title;
+    playerDesc.textContent = item.description || '';
+    // set download link
+    downloadLink.href = item.preview;
+    downloadLink.download = (item.title || 'video') + '.mp4';
+    // set edit/delete buttons (closure)
+    playerEdit.onclick = () => { openEdit(i); };
+    playerDelete.onclick = () => {
+      if(!confirm('Delete this video?')) return;
+      store.splice(i,1); saveStore(); renderGrid(); closePlayer();
+    };
+    playerModal.style.display = 'flex';
+    playerVideo.play().catch(()=>{});
+  }
+
+  function closePlayer(){
+    playerModal.style.display = 'none';
+    playerVideo.pause();
+    playerVideo.src = '';
+  }
+
+  // editing: populate upload modal with existing data
+  let editIndex = -1;
+  function openEdit(i){
+    const item = store[i];
+    if(!item) return;
+    editIndex = i;
+    // show modal and populate
+    uploadModal.style.display = 'flex';
+    titleInput.value = item.title || '';
+    descInput.value = item.description || '';
+    // cannot prefill file inputs for security; user must re-upload if they want to change file
+    uploadForm.scrollIntoView({behavior:'smooth'});
+  }
+
+  // open upload modal
+  openUpload.addEventListener('click', ()=> {
+    editIndex = -1;
+    uploadForm.reset();
+    uploadProgress.style.display = 'none';
+    uploadBar.style.width = '0%';
+    uploadModal.style.display = 'flex';
+  });
+  uploadClose.addEventListener('click', ()=> uploadModal.style.display = 'none');
+  uploadCancel.addEventListener('click', ()=> uploadModal.style.display = 'none');
+
+  // handle upload form submit (simulate upload then store)
+  uploadForm.addEventListener('submit', async (e)=>{
+    e.preventDefault();
+    const file = videoFileInput.files && videoFileInput.files[0];
+    if(!file) return alert('Select a video file first');
+    const title = titleInput.value.trim() || file.name;
+    const desc = descInput.value.trim();
+
+    // read file to blob URL for preview/download (in real app, upload to server)
+    const blobURL = URL.createObjectURL(file);
+
+    // optional thumbnail
+    let thumbData = null;
+    if(thumbInput.files && thumbInput.files[0]){
+      thumbData = await fileToDataURL(thumbInput.files[0]);
+    } else {
+      // try to auto-generate thumbnail from first frame (best-effort)
+      try {
+        thumbData = await captureThumbnailFromVideo(file);
+      } catch(err){ thumbData = null; }
+    }
+
+    // simulate upload progress
+    uploadProgress.style.display = 'block';
+    uploadBar.style.width = '6%';
+    await waitMs(200);
+    uploadBar.style.width = '30%';
+    await waitMs(300 + Math.min(1200, file.size/3000));
+    uploadBar.style.width = '70%';
+    await waitMs(300);
+    uploadBar.style.width = '100%';
+    await waitMs(180);
+
+    // create item and save to store
+    const newItem = {
+      id: Date.now() + '-' + Math.floor(Math.random()*9999),
+      title,
+      description: desc,
+      preview: blobURL,
+      thumb: thumbData,
+      size: file.size,
+      created_at: new Date().toISOString()
+    };
+
+    if(editIndex >= 0){
+      // replace (keep same preview if user didn't upload new file)
+      const old = store[editIndex];
+      // revoke old blob to avoid leaks
+      try { if(old && old.preview) URL.revokeObjectURL(old.preview); } catch(e){}
+      store[editIndex] = newItem;
+    } else {
+      store.unshift(newItem); // newest first
+    }
+    saveStore();
+    renderGrid();
+
+    // reset UI
+    uploadModal.style.display = 'none';
+    uploadProgress.style.display = 'none';
+    uploadBar.style.width = '0%';
+    uploadForm.reset();
+  });
+
+  // helper: capture thumbnail from video file using <video> + canvas (best-effort on modern browsers)
+  function captureThumbnailFromVideo(file){
+    return new Promise((resolve, reject)=>{
+      const url = URL.createObjectURL(file);
+      const v = document.createElement('video');
+      v.preload = 'metadata';
+      v.src = url;
+      v.muted = true;
+      v.playsInline = true;
+      v.currentTime = 0.5;
+      v.addEventListener('loadeddata', ()=>{
+        try {
+          const canvas = document.createElement('canvas');
+          canvas.width = Math.min(720, v.videoWidth);
+          canvas.height = Math.round(canvas.width * (v.videoHeight / v.videoWidth));
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(v, 0, 0, canvas.width, canvas.height);
+          const data = canvas.toDataURL('image/jpeg', 0.8);
+          URL.revokeObjectURL(url);
+          resolve(data);
+        } catch(err){ URL.revokeObjectURL(url); reject(err); }
+      });
+      v.addEventListener('error', err => { URL.revokeObjectURL(url); reject(err); });
+    });
+  }
+
+  // utilities
+  function escapeHtml(str){ return String(str || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+  function waitMs(ms){ return new Promise(res=>setTimeout(res, ms)); }
+
+  // player close
+  playerClose.addEventListener('click', closePlayer);
+  playerModal.addEventListener('click', (e)=> { if(e.target === playerModal) closePlayer(); });
+
+  // init
+  renderGrid();
+
+})();
+</script>
 </body>
 </html>
+```0
