@@ -3,26 +3,52 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>Vimlesh — Premium Portfolio</title>
+  <title>INDRI — Premium Single Malt</title>
 
-  <!-- SEO & Social -->
-  <meta name="description" content="Vimlesh — Premium, luxury portfolio. Interactive 3D hero, projects, resume & contact." />
-  <meta property="og:title" content="Vimlesh — Premium Portfolio" />
-  <meta property="og:description" content="Interactive 3D hero, projects, resume & contact." />
+  <!-- SEO -->
+  <meta name="description" content="INDRI — Premium single malt. Awards, product story, and contact." />
+  <meta property="og:title" content="INDRI — Premium Single Malt" />
+  <meta property="og:description" content="India's first triple cask single malt. Discover awards, story and contact." />
   <meta name="twitter:card" content="summary_large_image" />
 
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-  <a class="skip" href="#content">Skip to content</a>
 
-  <header class="site-header">
-    <div class="brand">
-      <h1>Vimlesh</h1>
-      <p class="tag">Designer • Frontend • Video</p>
+  <!-- Mobile hamburger + slide menu -->
+  <button id="hamburger" aria-label="Open menu" class="hamburger" aria-controls="mobile-menu" aria-expanded="false">
+    <span class="bar"></span><span class="bar"></span><span class="bar"></span>
+  </button>
+
+  <nav id="mobile-menu" class="mobile-menu" aria-hidden="true">
+    <div class="menu-top">
+      <div class="brand-small">
+        <!-- Place a white logo at images/logo-white.png -->
+        <img src="images/logo-white.png" alt="Logo" />
+      </div>
+      <button id="menu-close" class="menu-close" aria-label="Close menu">✕</button>
     </div>
 
-    <nav class="nav">
+    <ul class="menu-list">
+      <li><button class="menu-expander">OUR BRANDS ▾</button></li>
+      <li><a href="#story" onclick="closeMenu()">OUR STORY</a></li>
+      <li><a href="#distilleries" onclick="closeMenu()">OUR DISTILLERIES</a></li>
+      <li><a href="#visitor" onclick="closeMenu()">VISITOR CENTRE</a></li>
+      <li><button class="menu-expander">INVESTOR RELATIONS ▾</button></li>
+      <li><button class="menu-expander">NEWS AND MEDIA ▾</button></li>
+      <li><a href="#careers" onclick="closeMenu()">CAREERS</a></li>
+      <li><a href="#contact" onclick="closeMenu()">CONTACT US</a></li>
+    </ul>
+  </nav>
+
+  <!-- Header (desktop/main) -->
+  <header class="site-header" role="banner">
+    <div class="brand">
+      <!-- Provide dark logo at images/logo-dark.png -->
+      <img src="images/logo-dark.png" alt="INDRI logo" class="logo-desktop">
+    </div>
+
+    <nav class="nav" aria-label="Main navigation">
       <a href="#projects">Projects</a>
       <a href="#about">About</a>
       <a href="#resume">Resume</a>
@@ -30,79 +56,76 @@
     </nav>
   </header>
 
-  <!-- HERO: 3D canvas area -->
   <main id="content">
-    <section class="hero" aria-label="Hero: 3D house">
-      <div class="hero-left">
-        <h2 class="hero-title">Premium Web Interfaces<br><span>Fast. Elegant. Mobile-first.</span></h2>
-        <p class="hero-desc">I design and build polished, responsive websites and video content for creators and small teams.</p>
-        <div class="hero-cta">
-          <a class="btn primary" id="view-projects" href="#projects">View Projects</a>
-          <a class="btn ghost" id="download-resume" href="resume.pdf" download>Download Resume</a>
+    <!-- PRODUCT HERO -->
+    <section class="product-hero" id="product">
+      <div class="hero-head">
+        <img src="images/logo-dark.png" alt="Logo" class="logo-hero">
+        <!-- hamburger also present but hidden on larger screens -->
+      </div>
+
+      <div class="product-visual">
+        <div class="product-image-wrap">
+          <!-- Replace with good bottle png/jpg -->
+          <img src="images/product-bottle.jpg" alt="Indri Single Malt" class="product-bottle">
+          <div class="product-shadow" aria-hidden="true"></div>
         </div>
       </div>
 
-      <div class="hero-right" id="hero-3d-wrap" aria-hidden="false">
-        <!-- Canvas will be injected here by three.js -->
-        <canvas id="hero-canvas" class="hero-canvas" role="img" aria-label="Interactive 3D model of a house"></canvas>
-
-        <!-- fallback image (shown automatically if WebGL unsupported) -->
-        <noscript>
-          <img src="images/hero-fallback.jpg" alt="House model preview" class="hero-fallback">
-        </noscript>
+      <div class="product-meta">
+        <h1 class="product-title">INDRI <span class="muted">SINGLE MALT</span></h1>
+        <p class="product-sub">India's First Triple Cask Single Malt</p>
+        <p class="product-desc">Indri single malt is distilled in Indri, Haryana — crafted with indigenous barley and matured in carefully selected casks. Experience the layered notes of fruit, spice and oak.</p>
+        <div class="product-cta">
+          <a href="#awards" class="btn ghost">Awards</a>
+          <a href="#contact" class="btn primary">Buy / Contact</a>
+        </div>
       </div>
     </section>
 
-    <!-- Projects -->
-    <section id="projects" class="section projects">
-      <h3>Selected Projects</h3>
-      <div class="projects-grid" id="projects-grid">
-        <!-- placeholder cards (edit content) -->
-        <article class="project-card">
-          <img src="images/project1-thumb.jpg" alt="Project 1">
-          <h4>Project One</h4>
-          <p>Brief description. Tech: HTML, CSS, JS.</p>
-          <div class="card-actions">
-            <a href="#" target="_blank" rel="noopener">Live</a>
-            <a href="#" target="_blank" rel="noopener">Repo</a>
-          </div>
-        </article>
-        <!-- duplicate up to 6 -->
+    <!-- AWARDS GRID -->
+    <section id="awards" class="awards">
+      <h2 class="section-title">Awards and Recognitions</h2>
+      <div class="awards-grid">
+        <figure class="award">
+          <img src="images/award1.jpg" alt="Vinepair 2024" loading="lazy">
+          <figcaption><strong>Vinepair 2024</strong><span>Best 'New World' Whiskey 2024</span></figcaption>
+        </figure>
+
+        <figure class="award">
+          <img src="images/award2.jpg" alt="Tokyo Gold" loading="lazy">
+          <figcaption><strong>Gold Winner</strong><span>Tokyo Whisky Competition 2023</span></figcaption>
+        </figure>
+
+        <figure class="award">
+          <img src="images/award3.jpg" alt="International Spirits" loading="lazy">
+          <figcaption><strong>Gold</strong><span>International Spirits Challenge 2022</span></figcaption>
+        </figure>
+
+        <figure class="award">
+          <img src="images/award4.jpg" alt="World Whiskies" loading="lazy">
+          <figcaption><strong>Category Winner</strong><span>World Whiskies Awards 2022</span></figcaption>
+        </figure>
       </div>
     </section>
 
-    <!-- About -->
-    <section id="about" class="section about">
-      <h3>About</h3>
-      <p>Short bio: Who you are, what you do, and current focus. Replace this with 2–3 lines.</p>
-      <ul class="skills">
-        <li>Frontend: HTML, CSS, JS</li>
-        <li>Tools: Git, Figma, Premiere</li>
-        <li>Other: Video editing, Motion design</li>
-      </ul>
+    <!-- ABOUT / STORY (simple) -->
+    <section id="story" class="section about">
+      <h3>Our Story</h3>
+      <p>Crafted from hand-selected barley and matured in three distinct casks, Indri Single Malt represents the intersection of traditional methods and modern finesse. Small-batch production ensures focus on quality, not quantity.</p>
     </section>
 
-    <!-- Resume -->
-    <section id="resume" class="section resume">
-      <h3>Resume</h3>
-      <p>Download the resume for detailed experience and contact info.</p>
-      <a class="btn primary" href="resume.pdf" download>Download Resume</a>
-    </section>
-
-    <!-- Contact -->
+    <!-- CONTACT -->
     <section id="contact" class="section contact">
       <h3>Contact</h3>
-      <form action="https://formspree.io/f/YOUR_FORM_ID" method="POST" class="contact-form">
+      <form action="https://formspree.io/f/YOUR_FORM_ID" method="POST" class="contact-form" id="contact-form">
         <label>
-          <span class="sr-only">Name</span>
           <input name="name" placeholder="Your name" required>
         </label>
         <label>
-          <span class="sr-only">Email</span>
           <input name="email" type="email" placeholder="you@example.com" required>
         </label>
         <label>
-          <span class="sr-only">Message</span>
           <textarea name="message" placeholder="Message" rows="4" required></textarea>
         </label>
         <button class="btn primary" type="submit">Send</button>
@@ -111,11 +134,16 @@
   </main>
 
   <footer class="site-footer">
-    <p>© <span id="year"></span> Vimlesh — All rights reserved.</p>
+    <p>© <span id="year"></span> Indri — All rights reserved.</p>
   </footer>
 
-  <!-- Floating login toggle & panel (same UX) -->
-  <button id="login-toggle" aria-expanded="false" aria-controls="login-panel" title="Open login">
+  <!-- Floating quick-action button (bottom-left) -->
+  <button id="quick-action" class="quick-action" aria-label="Quick action">
+    <span>🛒</span>
+  </button>
+
+  <!-- LOGIN BUTTON + PANEL -->
+  <button id="login-toggle" aria-expanded="false" aria-controls="login-panel" title="Open login" class="login-toggle">
     <span class="icon">🔒</span>
   </button>
 
@@ -125,13 +153,13 @@
       <h3 id="login-title">Sign in</h3>
 
       <form id="login-form" novalidate>
-        <label for="email">Email</label>
-        <input id="email" name="email" type="email" placeholder="you@example.com" required>
-        <label for="password">Password</label>
-        <input id="password" name="password" type="password" placeholder="••••••" required minlength="6">
+        <label for="login-email">Email</label>
+        <input id="login-email" name="email" type="email" placeholder="you@example.com" required>
+        <label for="login-password">Password</label>
+        <input id="login-password" name="password" type="password" placeholder="••••••" required minlength="6">
         <div class="actions">
-          <button type="submit" class="submit">Sign in</button>
-          <button type="button" id="demo-login" class="ghost">Demo</button>
+          <button type="submit" class="submit btn primary">Sign in</button>
+          <button type="button" id="demo-login" class="ghost btn">Demo</button>
         </div>
         <div id="login-message" class="login-message" aria-live="polite"></div>
       </form>
@@ -139,6 +167,6 @@
     <div class="panel-shadow" aria-hidden="true"></div>
   </div>
 
-  <script type="module" src="js/main.js"></script>
+  <script src="js/main.js"></script>
 </body>
 </html>

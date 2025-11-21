@@ -1,112 +1,140 @@
-// small utilities
-const $ = sel => document.querySelector(sel);
+// Main UI script: menu toggle, quick action, login panel, contact/login basic validation.
+// Keep this file simple and Termux-editable.
 
-document.addEventListener('DOMContentLoaded', () => {
-  // year filler
-  const yearEl = document.getElementById('year');
-  if (yearEl) yearEl.textContent = new Date().getFullYear();
+(function () {
+  // util
+  const $ = sel => document.querySelector(sel);
+  const $$ = sel => Array.from(document.querySelectorAll(sel));
 
+  // Menu logic
+  const hamburger = $('#hamburger');
+  const mobileMenu = $('#mobile-menu');
+  const menuClose = $('#menu-close');
+
+  function openMenu() {
+    if (!mobileMenu) return;
+    mobileMenu.classList.add('open');
+    mobileMenu.setAttribute('aria-hidden', 'false');
+    hamburger && hamburger.setAttribute('aria-expanded', 'true');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeMenu() {
+    if (!mobileMenu) return;
+    mobileMenu.classList.remove('open');
+    mobileMenu.setAttribute('aria-hidden', 'true');
+    hamburger && hamburger.setAttribute('aria-expanded', 'false');
+    document.body.style.overflow = '';
+  }
+
+  hamburger && hamburger.addEventListener('click', () => {
+    if (mobileMenu.classList.contains('open')) closeMenu();
+    else openMenu();
+  });
+  menuClose && menuClose.addEventListener('click', closeMenu);
+
+  // Menu expanders (accordion-like)
+  $$('.menu-expander').forEach(btn => {
+    btn.addEventListener('click', () => {
+      // Basic behavior: toggle an imaginary submenu (you can extend to real UL)
+      btn.classList.toggle('active');
+      // look if next sibling is UL and toggle (optional)
+      const next = btn.nextElementSibling;
+      if (next && next.tagName === 'UL') next.classList.toggle('open');
+    });
+  });
+
+  // Quick action (jump to contact)
+  const quick = $('#quick-action');
+  quick && quick.addEventListener('click', () => {
+    location.href = '#contact';
+  });
+
+  // Year filler
+  document.addEventListener('DOMContentLoaded', () => {
+    const y = document.getElementById('year');
+    if (y) y.textContent = new Date().getFullYear();
+  });
+
+  // Login panel behaviour
   const toggle = $('#login-toggle');
   const panel = $('#login-panel');
-  const inner = panel.querySelector('.panel-inner');
-  const shadow = panel.querySelector('.panel-shadow');
-  const close = $('#login-close');
-  const form = $('#login-form');
-  const msg = $('#login-message');
-  const demo = $('#demo-login');
+  const panelInner = panel?.querySelector('.panel-inner');
+  const loginClose = $('#login-close');
+  const loginForm = $('#login-form');
+  const loginMsg = $('#login-message');
+  const demoBtn = $('#demo-login');
+  let loginOpen = false;
 
-  let opened = false;
-
-  // open animation: add .open
-  function openPanel() {
-    if (opened) return;
+  function openLogin() {
+    if (!panel) return;
     panel.classList.add('open');
-    toggle.setAttribute('aria-expanded', 'true');
+    toggle && toggle.setAttribute('aria-expanded', 'true');
     panel.setAttribute('aria-hidden', 'false');
-    // give tiny bounce to icon
-    toggle.animate([{ transform: 'scale(1)' }, { transform: 'scale(1.08)' }, { transform: 'scale(1)' }], { duration: 420, easing: 'cubic-bezier(.2,.9,.3,1)' });
-    // focus first field after animation
-    setTimeout(() => {
-      const first = panel.querySelector('input');
-      if (first) first.focus();
-    }, 260);
-    opened = true;
+    setTimeout(() => panel.querySelector('input')?.focus(), 280);
+    loginOpen = true;
   }
-
-  function closePanel(opt = {}) {
-    if (!opened) return;
+  function closeLogin() {
+    if (!panel) return;
     panel.classList.remove('open');
-    toggle.setAttribute('aria-expanded', 'false');
+    toggle && toggle.setAttribute('aria-expanded', 'false');
     panel.setAttribute('aria-hidden', 'true');
-    // remove any success class
-    inner.classList.remove('success');
-    if (opt.focusToggle !== false) toggle.focus();
-    opened = false;
+    panelInner && panelInner.classList.remove('success');
+    toggle && toggle.focus();
+    loginOpen = false;
   }
 
-  toggle.addEventListener('click', () => {
-    if (opened) closePanel();
-    else openPanel();
-  });
+  toggle && toggle.addEventListener('click', () => loginOpen ? closeLogin() : openLogin());
+  loginClose && loginClose.addEventListener('click', closeLogin);
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && loginOpen) closeLogin(); });
 
-  close.addEventListener('click', () => closePanel());
-
-  // close on escape
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && opened) closePanel();
-  });
-
-  // click outside the panel should close (but avoid closing when interacting)
-  panel.addEventListener('pointerdown', (ev) => {
-    if (ev.target === panel) closePanel();
-  });
-
-  // simple validation + fake submit to show success animation
-  form.addEventListener('submit', (e) => {
-    e.preventDefault();
-    msg.textContent = '';
-    const email = form.email.value.trim();
-    const pass = form.password.value;
-
-    if (!email) return (msg.textContent = 'Enter email');
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return (msg.textContent = 'Enter a valid email');
-    if (!pass || pass.length < 6) return (msg.textContent = 'Password must be at least 6 characters');
-
-    // Simulate network check & success animation: disable form, pulse button
-    form.querySelector('.submit').disabled = true;
-    msg.textContent = 'Signing in…';
-
-    // fake delay
-    setTimeout(() => {
-      msg.textContent = 'Welcome back!';
-      // success animation: add class that scales down panel to the button
-      inner.classList.add('success');
-
-      // after animation finishes, close panel and restore form
-      setTimeout(() => {
-        form.reset();
-        form.querySelector('.submit').disabled = false;
-        msg.textContent = '';
-        closePanel({ focusToggle: true });
-      }, 650);
-    }, 700);
-  });
-
-  // demo login (fills form and submits)
-  demo.addEventListener('click', () => {
-    form.email.value = 'demo@local';
-    form.password.value = 'demopass';
-    // small visual pulse
-    form.querySelector('.submit').animate([{ transform: 'scale(1)' }, { transform: 'scale(1.06)' }, { transform: 'scale(1)' }], { duration: 320 });
-    setTimeout(() => form.dispatchEvent(new Event('submit', { cancelable: true })), 260);
-  });
-
-  // small keyboard accessibility: open with Enter when toggle focused
-  toggle.addEventListener('keypress', (e) => {
-    if (e.key === 'Enter' || e.key === ' ') {
+  if (loginForm) {
+    loginForm.addEventListener('submit', (e) => {
       e.preventDefault();
-      toggle.click();
-    }
+      if (!loginMsg) return;
+      loginMsg.textContent = '';
+      const email = loginForm.email?.value?.trim() || '';
+      const pass = loginForm.password?.value || '';
+
+      if (!email) return loginMsg.textContent = 'Enter email';
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return loginMsg.textContent = 'Enter a valid email';
+      if (!pass || pass.length < 6) return loginMsg.textContent = 'Password must be at least 6 characters';
+
+      loginForm.querySelector('.submit').disabled = true;
+      loginMsg.textContent = 'Signing in…';
+
+      setTimeout(() => {
+        loginMsg.textContent = 'Welcome back!';
+        panelInner && panelInner.classList.add('success');
+        setTimeout(() => {
+          loginForm.reset();
+          loginForm.querySelector('.submit').disabled = false;
+          loginMsg.textContent = '';
+          closeLogin();
+        }, 650);
+      }, 800);
+    });
+  }
+
+  demoBtn && demoBtn.addEventListener('click', () => {
+    if (!loginForm) return;
+    loginForm.email.value = 'demo@local';
+    loginForm.password.value = 'demopass';
+    loginForm.querySelector('.submit')?.animate([{ transform: 'scale(1)' }, { transform: 'scale(1.06)' }, { transform: 'scale(1)' }], { duration: 300 });
+    setTimeout(() => loginForm.dispatchEvent(new Event('submit', { cancelable: true })), 260);
   });
 
-});
+  // Contact form basic client-side handling (progressless)
+  const contactForm = document.getElementById('contact-form');
+  if (contactForm) {
+    contactForm.addEventListener('submit', (e) => {
+      // Let HTML form submit normally to Formspree. But we can show a quick message.
+      setTimeout(() => {
+        alert('Message submitted (if using Formspree). Check inbox/endpoint.');
+      }, 150);
+    });
+  }
+
+  // Expose closeMenu to global so in-index links can call closeMenu()
+  window.closeMenu = closeMenu;
+
+})();
