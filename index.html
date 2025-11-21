@@ -3,756 +3,678 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>INDRI — Premium Single Malt</title>
+  <title>INDRI — Premium Single Malt (Dark Luxury)</title>
 
   <!-- SEO -->
-  <meta name="description" content="INDRI — Premium single malt. Awards, product story, and contact." />
+  <meta name="description" content="INDRI — Premium single malt. Interactive luxury site with motion, awards, and contact." />
   <meta property="og:title" content="INDRI — Premium Single Malt" />
   <meta property="og:description" content="India's first triple cask single malt. Discover awards, story and contact." />
   <meta name="twitter:card" content="summary_large_image" />
 
   <style>
+  /* ======================
+     DARK LUXURY: variables
+     ====================== */
   :root{
-    --bg:#0b1020;
-    --card:#0f1724;
-    --muted:#9aa3b2;
-    --accent:#d1b16b;
-    --accent-2:#8fbde6;
-    --glass: rgba(255,255,255,0.04);
-    --white:#ffffff;
+    --bg-900:#05060a;
+    --bg-800:#0b1020;
+    --bg-700:#0f1a2a;
+    --card: rgba(255,255,255,0.03);
+    --muted: #9aa3b2;
+    --gold: #d1b16b;           /* primary luxury accent */
+    --gold-2: #f0d99b;         /* shimmer highlight */
+    --glass: rgba(255,255,255,0.03);
+    --white: #eef6ff;
+    --accent-2: #8fbde6;
+    --ease-slow: cubic-bezier(.19,.95,.24,1);
+    --ease-medium: cubic-bezier(.22,.9,.32,1);
+    --max-width:1200px;
   }
-  /* Reset / base */
-  *{box-sizing:border-box}
+
+  /* base reset */
+  *,*::before,*::after{box-sizing:border-box}
   html,body{height:100%}
   body{
     margin:0;
     font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial;
-    background:linear-gradient(180deg,var(--bg),#081023 120%);
-    color:#e6eef8;
+    background:
+      radial-gradient(1200px 600px at 10% 10%, rgba(255,212,130,0.02), transparent 8%),
+      linear-gradient(180deg,var(--bg-900), var(--bg-800) 30%, var(--bg-700) 100%);
+    color:var(--white);
     -webkit-font-smoothing:antialiased;
     -moz-osx-font-smoothing:grayscale;
     line-height:1.45;
     min-height:100vh;
     display:flex;
     flex-direction:column;
+    overflow-x:hidden;
   }
 
-  /* Header */
-  .site-header{
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-    padding:14px 16px;
-    max-width:1200px;
-    margin:0 auto;
-    width:100%;
-  }
-  .logo-desktop{height:40px}
+  /* container helpers */
+  .wrap{max-width:var(--max-width);margin:0 auto;padding:0 18px;width:100%}
+  header.site-header{display:flex;align-items:center;justify-content:space-between;padding:18px 0;position:relative;z-index:40}
+  .brand{display:flex;align-items:center;gap:12px}
+  .brand img{height:44px}
   .nav{display:none}
-  @media(min-width:900px){
-    .nav{display:block}
-    .hamburger{display:none}
+  @media(min-width:920px){ .nav{display:block} .nav a{margin-left:18px;color:var(--muted);text-decoration:none;font-weight:600} }
+
+  /* skip link */
+  .skip{position:absolute;left:-9999px;top:auto}
+  .skip:focus{left:12px;top:12px;background:#fff;color:#000;padding:8px;border-radius:6px;z-index:60}
+
+  /* ======================
+     HERO - 3D feeling + floating bottle
+     ====================== */
+  .hero{
+    display:flex;gap:28px;align-items:center;padding:10px 0 30px;position:relative;
+  }
+  @media(max-width:920px){ .hero{flex-direction:column-reverse} }
+
+  .hero-left{flex:1;min-width:260px}
+  .hero-left h1{font-size:2.2rem;margin:6px 0;line-height:1.02;letter-spacing:0.6px}
+  .hero-left h1 .gold{color:var(--gold);font-weight:700}
+  .subtitle{color:var(--muted);margin:12px 0 18px;max-width:48ch}
+
+  .hero-ctas{display:flex;gap:12px;align-items:center}
+  .btn{display:inline-flex;align-items:center;gap:10px;padding:10px 14px;border-radius:10px;font-weight:700;text-decoration:none;cursor:pointer}
+  .btn.primary{background:linear-gradient(180deg,var(--gold), #ab7f42); color:#081017;box-shadow:0 12px 34px rgba(171,127,66,0.12);border:none}
+  .btn.ghost{background:transparent;border:1px solid rgba(255,255,255,0.06);color:var(--white)}
+
+  /* hero-right (visual) */
+  .hero-right{width:520px;max-width:48vw;min-width:260px;height:360px;position:relative;display:flex;align-items:center;justify-content:center}
+  @media(max-width:920px){ .hero-right{width:94vw;height:320px} }
+
+  .scene-card{
+    width:100%;height:100%;border-radius:18px;overflow:visible;position:relative;
+    background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+    box-shadow: 0 40px 120px rgba(2,6,23,0.6);
+    display:flex;align-items:center;justify-content:center;padding:18px;
+    transform-style:preserve-3d;
+    will-change:transform,opacity;
   }
 
-  /* HERO / PRODUCT */
-  .product-hero{padding:16px 16px 28px;max-width:980px;margin:0 auto;background:linear-gradient(180deg,rgba(255,255,255,0.02),transparent)}
-  .hero-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
-  .logo-hero{height:32px}
-  .product-visual{display:flex;justify-content:center;align-items:center;margin:6px 0 12px}
-  .product-image-wrap{width:78%;max-width:360px;position:relative}
-  .product-bottle{width:100%;height:auto;display:block;border-radius:8px;box-shadow:0 18px 50px rgba(2,6,23,0.5);transform:translateY(-6px);background:#fff}
-  .product-shadow{position:absolute;left:50%;transform:translateX(-50%);bottom:-10px;width:70%;height:26px;background:radial-gradient(ellipse at center, rgba(0,0,0,0.45) 0%, rgba(0,0,0,0) 70%);border-radius:50%}
-  .product-meta{padding:6px 0}
-  .product-title{font-size:1.18rem;margin:6px 0;color:var(--accent);letter-spacing:1px}
-  .product-title .muted{display:block;color:#d0ccd0;font-size:0.85rem;margin-top:6px}
-  .product-sub{color:#bfc9d3;margin:8px 0;font-weight:600}
-  .product-desc{color:#9aa3b2;margin-bottom:12px}
-  .product-cta .btn{margin-right:12px}
+  /* floating bottle wrapper - uses transform for GPU anim */
+  .bottle-wrap{width:78%;max-width:380px;position:relative;display:flex;align-items:center;justify-content:center;transform-origin:center}
+  .bottle{
+    width:100%;height:auto;border-radius:12px;display:block;box-shadow: 0 30px 70px rgba(2,6,23,0.6);
+    transform: translateZ(0);
+    will-change: transform;
+    transition: transform 700ms var(--ease-slow);
+  }
+  .bottle::after{content:'';position:absolute;left:0;right:0;top:0;bottom:0;border-radius:12px;pointer-events:none}
 
-  /* AWARDS */
-  .awards{padding:18px 16px;max-width:980px;margin:20px auto}
-  .section-title{color:var(--accent);text-align:center;margin-bottom:12px;font-weight:700}
+  /* floating animation (subtle) */
+  @keyframes floaty {
+    0%{ transform: translateY(-4px) rotateZ(-0.2deg) }
+    50%{ transform: translateY(6px) rotateZ(0.2deg) }
+    100%{ transform: translateY(-4px) rotateZ(-0.2deg) }
+  }
+  .bottle-float{ animation: floaty 6.6s var(--ease-slow) infinite; }
+
+  /* gold shimmer overlay */
+  .shimmer {
+    position:absolute;left:-30%;top:0;width:160%;height:100%;pointer-events:none;
+    background:linear-gradient(90deg, transparent 0%, rgba(240,217,155,0.06) 40%, rgba(240,217,155,0.18) 50%, rgba(240,217,155,0.06) 60%, transparent 100%);
+    transform:skewX(-12deg) translateX(-30%);
+    filter:blur(8px);
+    opacity:0; mix-blend-mode:screen;
+  }
+  .scene-card:hover .shimmer{ animation: shimmerIn 2.4s linear infinite; opacity:1 }
+  @keyframes shimmerIn {
+    0%{ transform:skewX(-12deg) translateX(-30%); opacity:0.12 }
+    50%{ transform:skewX(-12deg) translateX(10%); opacity:0.28 }
+    100%{ transform:skewX(-12deg) translateX(60%); opacity:0.12 }
+  }
+
+  /* subtle vignette and bloom (color grade) */
+  .scene-card::before{
+    content:'';position:absolute;inset:0;border-radius:18px;pointer-events:none;
+    background: radial-gradient(60% 60% at 60% 30%, rgba(255,210,140,0.02), transparent 15%),
+                radial-gradient(40% 30% at 20% 80%, rgba(100,150,255,0.01), transparent 10%);
+    mix-blend-mode:overlay;opacity:0.9;
+  }
+
+  /* stagger reveal for hero left text */
+  .reveal{opacity:0;transform:translateY(18px);transition:opacity 700ms var(--ease-medium), transform 700ms var(--ease-medium)}
+  .reveal.visible{opacity:1;transform:translateY(0)}
+
+  /* awards grid - staggered fade/scale */
+  .awards{margin-top:22px;padding:18px 0}
   .awards-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
-  .award{background:transparent;padding:8px;border-radius:8px;text-align:center;color:#c9ccd2}
-  .award img{width:86px;height:86px;object-fit:contain;margin:0 auto 8px;display:block}
-  .award figcaption strong{display:block;color:#eee}
-  .award figcaption span{display:block;color:#9da6b0;font-size:0.85rem;margin-top:6px}
   @media(min-width:720px){ .awards-grid{grid-template-columns:repeat(4,1fr)} }
+  .award{
+    background:linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.008));
+    border-radius:12px;padding:12px;text-align:center;color:var(--white);transform:translateY(18px) scale(0.98);opacity:0;transition:transform 700ms var(--ease-medium), opacity 700ms var(--ease-medium);
+    will-change:transform,opacity;
+  }
+  .award.visible{transform:translateY(0) scale(1);opacity:1}
 
-  /* ABOUT / CONTACT */
-  .section{max-width:1200px;margin:26px auto;padding:0 16px}
-  .about p{color:var(--muted)}
-  .contact-form{display:flex;flex-direction:column;gap:10px;max-width:640px}
-  .contact-form input, .contact-form textarea{padding:12px;border-radius:8px;border:none;background:var(--glass);color:#e9f2ff}
-  .contact-form button{width:160px;padding:10px;border-radius:8px;border:none;background:var(--accent);color:#081023;font-weight:700}
+  .award img{width:86px;height:86px;object-fit:contain;margin:0 auto 8px;display:block}
+  .award strong{display:block;color:var(--white)}
+  .award span{display:block;color:var(--muted);font-size:0.9rem;margin-top:6px}
 
-  /* FOOTER */
-  .site-footer{text-align:center;color:var(--muted);padding:18px 16px}
-
-  /* BUTTONS */
-  .btn{display:inline-block;padding:10px 14px;border-radius:8px;text-decoration:none;font-weight:700}
-  .btn.primary{background:var(--accent);color:#081023}
-  .btn.ghost{background:transparent;color:var(--white);border:1px solid rgba(255,255,255,0.06)}
-
-  /* HAMBURGER */
-  .hamburger{position:fixed;right:14px;top:12px;z-index:9999;background:transparent;border:none;padding:8px;width:44px;height:44px;border-radius:8px;display:flex;flex-direction:column;justify-content:center;gap:4px;align-items:center}
-  .hamburger .bar{width:22px;height:2px;background:#111;border-radius:2px;display:block;transition:all .22s}
-  @media(min-width:900px){ .hamburger{display:none} }
-
-  /* MOBILE MENU */
-  .mobile-menu{position:fixed;right:0;top:0;bottom:0;width:92%;max-width:420px;background:#1a1515;color:#fff;transform:translateX(102%);transition:transform .34s cubic-bezier(.2,.9,.3,1);z-index:9998;padding:22px 18px;box-shadow:-20px 0 50px rgba(6,6,6,.6)}
-  .mobile-menu.open{transform:translateX(0)}
-  .menu-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
-  .brand-small img{height:36px}
-  .menu-close{background:transparent;border:none;color:#fff;font-size:20px}
-  .menu-list{list-style:none;padding:0;margin:8px 0;display:flex;flex-direction:column;gap:12px}
-  .menu-list a, .menu-list button{color:#fff;text-decoration:none;background:none;border:none;text-align:left;font-weight:600;padding:12px 6px;border-bottom:1px solid rgba(255,255,255,.05);font-size:1rem}
-  .menu-list button.menu-expander:after{float:right}
-
-  /* QUICK ACTION (bottom-left) */
-  .quick-action{position:fixed;left:14px;bottom:14px;width:54px;height:54px;border-radius:50%;background:#0b84ff;color:#fff;border:none;box-shadow:0 10px 28px rgba(3,83,179,0.28);z-index:900}
-  .quick-action:active{transform:scale(.96)}
-
-  /* LOGIN PANEL */
+  /* glass login panel (animated) */
   .login-toggle{
     position:fixed; right:18px; bottom:18px; width:64px; height:64px; border-radius:16px; border:none;
-    background:linear-gradient(180deg,var(--accent),#b08945); color:#081023; font-size:22px;
-    display:flex; align-items:center; justify-content:center; z-index:120; cursor:pointer; box-shadow:0 12px 36px rgba(0,0,0,0.45);
+    background:linear-gradient(180deg,var(--gold), #b08945); color:#081017; font-size:22px;
+    display:flex; align-items:center; justify-content:center; z-index:120; cursor:pointer; box-shadow:0 14px 44px rgba(171,127,66,0.18);
   }
   .login-panel{position:fixed; right:18px; bottom:18px; z-index:110; pointer-events:none; display:flex; align-items:flex-end; justify-content:flex-end}
-  .panel-inner{width:360px;max-width:92vw;padding:18px;border-radius:14px;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01)); transform-origin:100% 100%; transform: translateY(10px) scale(.18); opacity:0; transition:transform .48s cubic-bezier(.175,.885,.32,1),opacity .22s}
+  .panel-inner{
+    width:360px;max-width:92vw;padding:18px;border-radius:14px;background:linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.015));
+    backdrop-filter: blur(8px) saturate(1.1);
+    box-shadow: 0 30px 80px rgba(2,6,23,0.5);
+    transform-origin:100% 100%; transform: translateY(12px) scale(.18); opacity:0; transition:transform 480ms var(--ease-medium), opacity 220ms ease-in-out;
+    pointer-events:auto;
+  }
   .login-panel.open .panel-inner{transform:translateY(0) scale(1);opacity:1;pointer-events:auto}
-  .panel-inner .close{position:absolute;right:10px;top:10px;background:transparent;border:none;color:var(--muted);font-size:16px}
-  .login-message{min-height:1.6rem;color:var(--accent);font-size:0.95rem;margin-top:6px}
+  .panel-inner.success{ animation: popClose .6s cubic-bezier(.2,.9,.3,1) forwards; }
+  @keyframes popClose {
+    0%{ transform: scale(1) }
+    40%{ transform: scale(.98) translateY(-6px) }
+    100%{ transform: translateY(24px) scale(.18); opacity:0 }
+  }
 
-  /* Accessibility skip link */
-  .skip{position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden}
-  .skip:focus{left:8px;top:8px;width:auto;height:auto;background:#fff;color:#000;padding:8px;border-radius:6px}
+  /* upload/video area styles (cards) */
+  .videos-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:12px}
+  .vid-card{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));padding:10px;border-radius:12px}
+  .vid-thumb{height:140px;overflow:hidden;border-radius:8px;background:#000;display:flex;align-items:center;justify-content:center}
+  .vid-thumb img, .vid-thumb video{width:100%;height:100%;object-fit:cover;display:block}
 
-  /* Responsive tweaks */
+  /* small utilities */
+  .muted{color:var(--muted)}
+  .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);border:0}
+  footer.site-footer{padding:30px 0;color:var(--muted);text-align:center;margin-top:30px}
+
+  /* subtle focus */
+  button:focus, input:focus, textarea:focus, a:focus{outline:3px solid rgba(209,177,107,0.12);outline-offset:3px}
+
+  /* responsive tweaks */
   @media (max-width:520px){
-    .product-title{font-size:1.05rem}
-    .product-bottle{transform:translateY(-2px)}
-    .hero-head{padding:6px 0}
+    .hero-left h1{font-size:1.4rem}
+    .hero-right{height:260px}
+    .scene-card{border-radius:12px}
   }
   </style>
 </head>
 <body>
+  <a href="#content" class="skip">Skip to content</a>
 
-  <a class="skip" href="#content">Skip to content</a>
-
-  <!-- Mobile hamburger + slide menu -->
-  <button id="hamburger" aria-label="Open menu" class="hamburger" aria-controls="mobile-menu" aria-expanded="false">
-    <span class="bar"></span><span class="bar"></span><span class="bar"></span>
-  </button>
-
-  <nav id="mobile-menu" class="mobile-menu" aria-hidden="true">
-    <div class="menu-top">
-      <div class="brand-small">
-        <!-- Put images/logo-white.png -->
-        <img src="images/logo-white.png" alt="Logo" />
-      </div>
-      <button id="menu-close" class="menu-close" aria-label="Close menu">✕</button>
-    </div>
-
-    <ul class="menu-list">
-      <li><button class="menu-expander">OUR BRANDS ▾</button></li>
-      <li><a href="#story" onclick="closeMenu()">OUR STORY</a></li>
-      <li><a href="#distilleries" onclick="closeMenu()">OUR DISTILLERIES</a></li>
-      <li><a href="#visitor" onclick="closeMenu()">VISITOR CENTRE</a></li>
-      <li><button class="menu-expander">INVESTOR RELATIONS ▾</button></li>
-      <li><button class="menu-expander">NEWS AND MEDIA ▾</button></li>
-      <li><a href="#careers" onclick="closeMenu()">CAREERS</a></li>
-      <li><a href="#contact" onclick="closeMenu()">CONTACT US</a></li>
-    </ul>
-  </nav>
-
-  <!-- Header (desktop/main) -->
-  <header class="site-header" role="banner">
-    <div class="brand">
-      <!-- Provide dark logo at images/logo-dark.png -->
-      <img src="images/logo-dark.png" alt="INDRI logo" class="logo-desktop">
-    </div>
-
-    <nav class="nav" aria-label="Main navigation">
-      <a href="#awards">Awards</a>
-      <a href="#story">Story</a>
-      <a href="#contact">Contact</a>
-    </nav>
-  </header>
-
-  <main id="content">
-    <!-- PRODUCT HERO -->
-    <section class="product-hero" id="product">
-      <div class="hero-head">
-        <img src="images/logo-dark.png" alt="Logo" class="logo-hero">
-      </div>
-
-      <div class="product-visual">
-        <div class="product-image-wrap">
-          <!-- Replace with good bottle png/jpg -->
-          <img src="images/product-bottle.jpg" alt="Indri Single Malt" class="product-bottle">
-          <div class="product-shadow" aria-hidden="true"></div>
+  <div class="wrap">
+    <header class="site-header" role="banner">
+      <div class="brand">
+        <img src="images/logo-dark.png" alt="INDRI logo" onerror="this.style.display='none'">
+        <div>
+          <div style="font-weight:700">INDRI</div>
+          <div style="font-size:0.85rem;color:var(--muted)">Premium Single Malt</div>
         </div>
       </div>
 
-      <div class="product-meta">
-        <h1 class="product-title">INDRI <span class="muted">SINGLE MALT</span></h1>
-        <p class="product-sub">India's First Triple Cask Single Malt</p>
-        <p class="product-desc">Indri single malt is distilled in Indri, Haryana — crafted with indigenous barley and matured in carefully selected casks. Experience the layered notes of fruit, spice and oak.</p>
-        <div class="product-cta">
-          <a href="#awards" class="btn ghost">Awards</a>
-          <a href="#contact" class="btn primary">Buy / Contact</a>
+      <nav class="nav" aria-label="Main navigation">
+        <a href="#awards">Awards</a>
+        <a href="#story">Story</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <!-- mobile hamburger (right) -->
+      <button id="hamburger" class="hamburger" aria-label="Open menu" style="position:fixed;right:18px;top:18px;z-index:200;background:transparent;border:none;padding:8px;">
+        <svg width="22" height="14" viewBox="0 0 22 14" fill="none" xmlns="http://www.w3.org/2000/svg"><rect width="22" height="2" rx="1" fill="#fff"/><rect y="6" width="22" height="2" rx="1" fill="#fff" opacity="0.85"/><rect y="12" width="22" height="2" rx="1" fill="#fff" opacity="0.7"/></svg>
+      </button>
+    </header>
+
+    <!-- HERO -->
+    <main id="content">
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-left">
+          <h1 id="hero-title" class="reveal">INDRI — <span class="gold">Premium Single Malt</span></h1>
+          <p class="subtitle reveal">Handcrafted small-batch single malt matured across three cask types. A layered flavor profile — fruit, spice, and refined oak.</p>
+
+          <div class="hero-ctas reveal" style="--delay:0.22s">
+            <a class="btn primary" href="#awards">Discover Awards</a>
+            <a class="btn ghost" href="#contact">Reserve a Tasting</a>
+          </div>
         </div>
-      </div>
-    </section>
 
-    <!-- AWARDS GRID -->
-    <section id="awards" class="awards" aria-labelledby="awards-title">
-      <h2 id="awards-title" class="section-title">Awards and Recognitions</h2>
-      <div class="awards-grid" role="list">
-        <figure class="award" role="listitem">
-          <img src="images/award1.jpg" alt="Vinepair 2024" loading="lazy">
-          <figcaption><strong>Vinepair 2024</strong><span>Best 'New World' Whiskey 2024</span></figcaption>
-        </figure>
-
-        <figure class="award" role="listitem">
-          <img src="images/award2.jpg" alt="Tokyo Gold" loading="lazy">
-          <figcaption><strong>Gold Winner</strong><span>Tokyo Whisky Competition 2023</span></figcaption>
-        </figure>
-
-        <figure class="award" role="listitem">
-          <img src="images/award3.jpg" alt="International Spirits" loading="lazy">
-          <figcaption><strong>Gold</strong><span>International Spirits Challenge 2022</span></figcaption>
-        </figure>
-
-        <figure class="award" role="listitem">
-          <img src="images/award4.jpg" alt="World Whiskies" loading="lazy">
-          <figcaption><strong>Category Winner</strong><span>World Whiskies Awards 2022</span></figcaption>
-        </figure>
-      </div>
-    </section>
-
-    <!-- ABOUT / STORY -->
-    <section id="story" class="section about">
-      <h3>Our Story</h3>
-      <p>Crafted from hand-selected barley and matured in three distinct casks, Indri Single Malt represents the intersection of traditional methods and modern finesse. Small-batch production ensures focus on quality, not quantity.</p>
-    </section>
-
-    <!-- CONTACT -->
-    <section id="contact" class="section contact">
-      <h3>Contact</h3>
-      <form action="https://formspree.io/f/YOUR_FORM_ID" method="POST" class="contact-form" id="contact-form">
-        <label>
-          <input name="name" placeholder="Your name" required>
-        </label>
-        <label>
-          <input name="email" type="email" placeholder="you@example.com" required>
-        </label>
-        <label>
-          <textarea name="message" placeholder="Message" rows="4" required></textarea>
-        </label>
-        <button class="btn primary" type="submit">Send</button>
-      </form>
-    </section>
-<!-- ===========================
-     VIDEO LIBRARY & UPLOAD UI
-     Client-side prototype: upload, edit, delete, preview, download
-     =========================== -->
-<section id="video-app" class="section" aria-labelledby="video-title">
-  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
-    <h3 id="video-title">Videos</h3>
-    <div style="display:flex;gap:8px;align-items:center">
-      <label for="profile-pick" style="display:flex;align-items:center;gap:8px;cursor:pointer;">
-        <img id="profile-preview" src="" alt="Profile" style="width:36px;height:36px;border-radius:50%;object-fit:cover;border:2px solid rgba(255,255,255,0.06)" />
-        <span style="color:var(--muted);font-weight:600">Profile</span>
-      </label>
-      <input id="profile-pick" type="file" accept="image/*" style="display:none">
-      <button id="open-upload" class="btn primary" style="padding:8px 12px">Upload Video</button>
-    </div>
-  </div>
-
-  <!-- Upload Modal -->
-  <div id="upload-modal" style="display:none;position:fixed;left:0;top:0;right:0;bottom:0;background:rgba(2,6,23,0.6);z-index:9999;align-items:center;justify-content:center;">
-    <form id="upload-form" style="width:92%;max-width:720px;background:var(--card);padding:16px;border-radius:10px;color:#fff;">
-      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
-        <strong>Upload video</strong>
-        <button type="button" id="upload-close" aria-label="Close" style="background:transparent;border:none;color:#fff;font-size:18px">✕</button>
-      </div>
-      <label style="font-size:0.9rem;color:var(--muted)">Video file (mp4)</label>
-      <input id="video-file" type="file" accept="video/*" required style="margin:8px 0">
-      <label style="font-size:0.9rem;color:var(--muted)">Thumbnail (optional)</label>
-      <input id="thumb-file" type="file" accept="image/*" style="margin:8px 0">
-      <label style="font-size:0.9rem;color:var(--muted)">Title</label>
-      <input id="video-title-input" type="text" required style="width:100%;padding:10px;border-radius:8px;margin:8px 0;border:none;background:var(--glass);color:#fff">
-      <label style="font-size:0.9rem;color:var(--muted)">Description</label>
-      <textarea id="video-desc" rows="3" style="width:100%;padding:10px;border-radius:8px;margin:8px 0;border:none;background:var(--glass);color:#fff"></textarea>
-
-      <div style="display:flex;gap:8px;align-items:center">
-        <button id="upload-start" class="btn primary" type="submit">Upload</button>
-        <button id="upload-cancel" type="button" class="btn ghost">Cancel</button>
-        <div id="upload-progress" style="flex:1;height:8px;background:rgba(255,255,255,0.04);border-radius:6px;overflow:hidden;display:none">
-          <div id="upload-bar" style="height:100%;width:0;background:var(--accent);transition:width .2s"></div>
+        <div class="hero-right">
+          <div class="scene-card" id="scene">
+            <div class="shimmer" aria-hidden="true"></div>
+            <div class="bottle-wrap">
+              <!-- Replace with high-quality bottle image (transparent bg preferred) -->
+              <img src="images/product-bottle.png" alt="Indri bottle" class="bottle bottle-float" onerror="this.src='images/product-bottle.jpg'">
+            </div>
+          </div>
         </div>
+      </section>
+
+      <!-- AWARDS (staggered reveal) -->
+      <section id="awards" class="awards" aria-labelledby="awards-title">
+        <div class="wrap">
+          <h2 id="awards-title" class="section-title reveal">Awards & Recognition</h2>
+          <div class="awards-grid" id="awards-grid">
+            <figure class="award" data-index="0"><img src="images/award1.jpg" alt="Vinepair 2024"><figcaption><strong>Vinepair 2024</strong><span>Best 'New World' Whiskey</span></figcaption></figure>
+            <figure class="award" data-index="1"><img src="images/award2.jpg" alt="Tokyo Gold"><figcaption><strong>Tokyo 2023</strong><span>Gold Winner</span></figcaption></figure>
+            <figure class="award" data-index="2"><img src="images/award3.jpg" alt="ISC 2022"><figcaption><strong>ISC 2022</strong><span>Gold</span></figcaption></figure>
+            <figure class="award" data-index="3"><img src="images/award4.jpg" alt="World Whiskies"><figcaption><strong>World Whiskies</strong><span>Category Winner</span></figcaption></figure>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIDEO / UPLOAD PROTOTYPE (client-side demo) -->
+      <section id="video-app" class="section" aria-labelledby="video-app-title" style="padding-top:20px;">
+        <div class="wrap" style="display:flex;justify-content:space-between;align-items:center">
+          <h3 id="video-app-title" class="reveal">Videos</h3>
+          <div style="display:flex;gap:12px;align-items:center">
+            <label for="profile-pick" style="display:flex;align-items:center;gap:8px;cursor:pointer">
+              <img id="profile-preview" src="" alt="Profile" style="width:36px;height:36px;border-radius:50%;object-fit:cover;border:2px solid rgba(255,255,255,0.06)">
+              <span class="muted">Profile</span>
+            </label>
+            <input id="profile-pick" type="file" accept="image/*" style="display:none">
+            <button id="open-upload" class="btn primary">Upload Video</button>
+          </div>
+        </div>
+
+        <!-- upload modal -->
+        <div id="upload-modal" style="display:none;position:fixed;inset:0;background:rgba(2,6,23,0.6);z-index:2000;align-items:center;justify-content:center;padding:20px;">
+          <form id="upload-form" style="width:100%;max-width:720px;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));padding:18px;border-radius:12px;color:var(--white);">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+              <strong>Upload video</strong>
+              <button type="button" id="upload-close" aria-label="Close" style="background:transparent;border:none;color:var(--white);font-size:18px">✕</button>
+            </div>
+            <label class="muted">Video file (mp4)</label>
+            <input id="video-file" type="file" accept="video/*" required style="margin:8px 0">
+            <label class="muted">Thumbnail (optional)</label>
+            <input id="thumb-file" type="file" accept="image/*" style="margin:8px 0">
+            <label class="muted">Title</label>
+            <input id="video-title-input" type="text" required style="width:100%;padding:10px;border-radius:8px;margin:8px 0;border:none;background:var(--glass);color:var(--white)">
+            <label class="muted">Description</label>
+            <textarea id="video-desc" rows="3" style="width:100%;padding:10px;border-radius:8px;margin:8px 0;border:none;background:var(--glass);color:var(--white)"></textarea>
+
+            <div style="display:flex;gap:8px;align-items:center">
+              <button id="upload-start" class="btn primary" type="submit">Upload</button>
+              <button id="upload-cancel" type="button" class="btn ghost">Cancel</button>
+              <div id="upload-progress" style="flex:1;height:8px;background:rgba(255,255,255,0.03);border-radius:6px;overflow:hidden;display:none">
+                <div id="upload-bar" style="height:100%;width:0;background:linear-gradient(90deg,var(--gold),var(--gold-2));transition:width .2s"></div>
+              </div>
+            </div>
+          </form>
+        </div>
+
+        <!-- library grid -->
+        <div class="wrap" style="margin-top:12px">
+          <div id="videos-grid" class="videos-grid"></div>
+        </div>
+
+        <!-- player modal -->
+        <div id="player-modal" style="display:none;position:fixed;inset:0;background:rgba(2,6,23,0.9);z-index:2200;align-items:center;justify-content:center;padding:18px;">
+          <div style="width:100%;max-width:980px;background:#000;border-radius:10px;padding:12px;position:relative;">
+            <button id="player-close" style="position:absolute;right:10px;top:10px;background:transparent;border:none;color:#fff;font-size:20px">✕</button>
+            <video id="player-video" controls style="width:100%;height:auto;background:#000;max-height:70vh;border-radius:6px"></video>
+            <h4 id="player-title" style="color:#fff;margin:10px 0 6px"></h4>
+            <p id="player-desc" style="color:var(--muted);margin:0 0 8px"></p>
+            <div style="display:flex;gap:8px;align-items:center">
+              <a id="download-link" class="btn ghost" download>Download</a>
+              <button id="player-edit" class="btn ghost">Edit</button>
+              <button id="player-delete" class="btn ghost">Delete</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- STORY -->
+      <section id="story" class="section reveal" style="margin-top:32px">
+        <div class="wrap">
+          <h3>Our Story</h3>
+          <p class="muted">Crafted from hand-selected barley and matured in three distinct casks, Indri Single Malt represents the intersection of traditional methods and modern finesse. Small-batch production ensures focus on quality, not quantity.</p>
+        </div>
+      </section>
+
+      <!-- CONTACT -->
+      <section id="contact" class="section" style="margin-top:28px;padding-bottom:40px">
+        <div class="wrap">
+          <h3>Contact</h3>
+          <form action="https://formspree.io/f/YOUR_FORM_ID" method="POST" class="contact-form" id="contact-form">
+            <label><input name="name" placeholder="Your name" required style="width:100%;padding:10px;border-radius:8px;margin:8px 0;border:none;background:var(--glass);color:var(--white)"></label>
+            <label><input name="email" type="email" placeholder="you@example.com" required style="width:100%;padding:10px;border-radius:8px;margin:8px 0;border:none;background:var(--glass);color:var(--white)"></label>
+            <label><textarea name="message" placeholder="Message" rows="4" required style="width:100%;padding:10px;border-radius:8px;margin:8px 0;border:none;background:var(--glass);color:var(--white)"></textarea></label>
+            <button class="btn primary" type="submit">Send</button>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap">
+        <p>© <span id="year"></span> INDRI — All rights reserved.</p>
       </div>
-    </form>
+    </footer>
   </div>
 
-  <!-- Video library grid -->
-  <div id="videos-grid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:12px">
-    <!-- cards inserted here -->
-  </div>
-</section>
-
-<!-- Video player modal -->
-<div id="player-modal" style="display:none;position:fixed;left:0;top:0;right:0;bottom:0;background:rgba(2,6,23,0.85);z-index:10000;align-items:center;justify-content:center;padding:18px;">
-  <div style="width:100%;max-width:980px;background:#000;border-radius:10px;padding:12px;position:relative;">
-    <button id="player-close" style="position:absolute;right:10px;top:10px;background:transparent;border:none;color:#fff;font-size:20px">✕</button>
-    <video id="player-video" controls style="width:100%;height:auto;background:#000;max-height:70vh;border-radius:6px"></video>
-    <h4 id="player-title" style="color:#fff;margin:10px 0 6px"></h4>
-    <p id="player-desc" style="color:var(--muted);margin:0 0 8px"></p>
-    <div style="display:flex;gap:8px;align-items:center">
-      <a id="download-link" class="btn ghost" download>Download</a>
-      <button id="player-edit" class="btn ghost">Edit</button>
-      <button id="player-delete" class="btn ghost">Delete</button>
-    </div>
-  </div>
-</div>
-  </main>
-
-  <footer class="site-footer">
-    <p>© <span id="year"></span> Indri — All rights reserved.</p>
-  </footer>
-
-  <!-- Floating quick-action button (bottom-left) -->
-  <button id="quick-action" class="quick-action" aria-label="Quick action">
-    <span>🛒</span>
-  </button>
-
-  <!-- LOGIN BUTTON + PANEL -->
-  <button id="login-toggle" aria-expanded="false" aria-controls="login-panel" title="Open login" class="login-toggle">
-    <span class="icon">🔒</span>
-  </button>
-
+  <!-- floating login -->
+  <button id="login-toggle" class="login-toggle" aria-expanded="false" aria-controls="login-panel" title="Open login">🔒</button>
   <div id="login-panel" class="login-panel" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="login-title">
     <div class="panel-inner">
-      <button id="login-close" class="close" aria-label="Close login">✕</button>
+      <button id="login-close" class="close" aria-label="Close login" style="position:absolute;right:10px;top:10px;background:transparent;border:none;color:var(--white)">✕</button>
       <h3 id="login-title">Sign in</h3>
-
       <form id="login-form" novalidate>
         <label for="login-email">Email</label>
-        <input id="login-email" name="email" type="email" placeholder="you@example.com" required>
+        <input id="login-email" name="email" type="email" placeholder="you@example.com" required style="width:100%;padding:10px;border-radius:8px;margin:8px 0;border:none;background:var(--glass);color:var(--white)">
         <label for="login-password">Password</label>
-        <input id="login-password" name="password" type="password" placeholder="••••••" required minlength="6">
-        <div class="actions" style="display:flex;gap:8px;margin-top:8px;">
-          <button type="submit" class="submit btn primary">Sign in</button>
-          <button type="button" id="demo-login" class="ghost btn">Demo</button>
+        <input id="login-password" name="password" type="password" placeholder="••••••" required minlength="6" style="width:100%;padding:10px;border-radius:8px;margin:8px 0;border:none;background:var(--glass);color:var(--white)">
+        <div style="display:flex;gap:8px;margin-top:8px">
+          <button type="submit" class="btn primary">Sign in</button>
+          <button type="button" id="demo-login" class="btn ghost">Demo</button>
         </div>
-        <div id="login-message" class="login-message" aria-live="polite"></div>
+        <div id="login-message" class="login-message" style="margin-top:8px;color:var(--gold)"></div>
       </form>
     </div>
     <div class="panel-shadow" aria-hidden="true"></div>
   </div>
 
+  <!-- quick action -->
+  <button id="quick-action" class="quick-action" aria-label="Quick action" style="position:fixed;left:14px;bottom:14px;z-index:120">🛒</button>
+
   <script>
-  // Single-file JS: menu, quick action, login panel, basic form handling
-  (function () {
+  /* ============================
+     Dark Luxury - JS: interactions + motion triggers
+     Single-file, optimized for mobile
+     ============================ */
+  (function(){
     const $ = s => document.querySelector(s);
     const $$ = s => Array.from(document.querySelectorAll(s));
 
-    // Menu
+    /* --- Small helpers --- */
+    function on(sel, ev, cb){ const el = $(sel); if(el) el.addEventListener(ev, cb) }
+    function create(el){ return document.createElement(el) }
+    function wait(ms){ return new Promise(r=>setTimeout(r,ms)) }
+
+    // year filler
+    const yearEl = document.getElementById('year'); if(yearEl) yearEl.textContent = new Date().getFullYear();
+
+    /* =========================
+       Mobile menu (simple off-canvas)
+       ========================= */
     const hamburger = $('#hamburger');
-    const mobileMenu = $('#mobile-menu');
-    const menuClose = $('#menu-close');
-
-    function openMenu() {
-      if (!mobileMenu) return;
-      mobileMenu.classList.add('open');
-      mobileMenu.setAttribute('aria-hidden','false');
-      hamburger && hamburger.setAttribute('aria-expanded','true');
-      document.body.style.overflow = 'hidden';
+    let menuOpen = false;
+    function openMenu(){ // create basic modal menu
+      if(menuOpen) return;
+      menuOpen = true;
+      const menu = document.createElement('div');
+      menu.id = 'mobile-menu-panel';
+      menu.style.cssText = 'position:fixed;right:0;top:0;bottom:0;width:92%;max-width:420px;background:#0b0a0a;padding:22px;z-index:9998;transform:translateX(100%);transition:transform .38s var(--ease-medium);box-shadow:-20px 0 60px rgba(0,0,0,0.7)';
+      menu.innerHTML = '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px"><div style="font-weight:700">INDRI</div><button id="mobile-close" style="background:transparent;border:none;color:#fff;font-size:20px">✕</button></div><nav style="display:flex;flex-direction:column;gap:12px"><a href="#awards" style="color:#fff;text-decoration:none">Awards</a><a href="#story" style="color:#fff;text-decoration:none">Story</a><a href="#contact" style="color:#fff;text-decoration:none">Contact</a></nav>';
+      document.body.appendChild(menu);
+      requestAnimationFrame(()=> menu.style.transform='translateX(0)');
+      menu.querySelector('#mobile-close').addEventListener('click', ()=> { menu.style.transform='translateX(100%)'; setTimeout(()=> { menu.remove(); menuOpen=false }, 380) });
     }
-    function closeMenu() {
-      if (!mobileMenu) return;
-      mobileMenu.classList.remove('open');
-      mobileMenu.setAttribute('aria-hidden','true');
-      hamburger && hamburger.setAttribute('aria-expanded','false');
-      document.body.style.overflow = '';
-    }
+    hamburger && hamburger.addEventListener('click', openMenu);
 
-    hamburger && hamburger.addEventListener('click', ()=> {
-      if (mobileMenu.classList.contains('open')) closeMenu(); else openMenu();
-    });
-    menuClose && menuClose.addEventListener('click', closeMenu);
-
-    // Expose closeMenu for inline onclick links
-    window.closeMenu = closeMenu;
-
-    // Menu expanders
-    $$('.menu-expander').forEach(btn=>{
-      btn.addEventListener('click', ()=>{
-        btn.classList.toggle('active');
-        const next = btn.nextElementSibling;
-        if (next && next.tagName === 'UL') next.classList.toggle('open');
+    /* =========================
+       Reveal animations using IntersectionObserver
+       - used for hero text and awards
+       ========================= */
+    const revealEls = document.querySelectorAll('.reveal');
+    const awardEls = document.querySelectorAll('.award');
+    const io = new IntersectionObserver((entries)=>{
+      entries.forEach((en)=>{
+        if(en.isIntersecting){
+          en.target.classList.add('visible');
+          io.unobserve(en.target);
+        }
       });
+    }, { threshold: 0.18 });
+    revealEls.forEach(el => io.observe(el));
+    awardEls.forEach((el,i) => {
+      // stagger reveal by setting transition-delay
+      el.style.transitionDelay = (i * 120) + 'ms';
+      const aob = new IntersectionObserver((entries)=>{
+        entries.forEach(en => { if(en.isIntersecting){ el.classList.add('visible'); aob.unobserve(el); } });
+      }, { threshold: 0.18 });
+      aob.observe(el);
     });
 
-    // Quick action
-    const quick = $('#quick-action');
-    quick && quick.addEventListener('click', ()=> location.href = '#contact');
+    /* =========================
+       Parallax/tilt for hero (subtle)
+       ========================= */
+    const scene = $('#scene');
+    let targetX=0,targetY=0;
+    document.addEventListener('pointermove', (e)=>{
+      const rect = scene.getBoundingClientRect();
+      const cx = rect.left + rect.width/2;
+      const cy = rect.top + rect.height/2;
+      const dx = (e.clientX - cx) / rect.width;
+      const dy = (e.clientY - cy) / rect.height;
+      targetX = dx * 6; targetY = dy * -4;
+      scene.style.transform = `perspective(900px) rotateX(${targetY}deg) rotateY(${targetX}deg) translateZ(0)`;
+    });
+    // gentle reset on leave
+    scene.addEventListener('pointerleave', ()=> scene.style.transform = 'perspective(900px) rotateX(0deg) rotateY(0deg)');
 
-    // Year filler
-    document.getElementById('year').textContent = new Date().getFullYear();
+    /* =========================
+       Shimmer pulse trigger on scroll into view (for scene)
+       ========================= */
+    const sceneObserver = new IntersectionObserver((entries)=>{
+      entries.forEach(en=>{
+        if(en.isIntersecting){
+          scene.querySelector('.shimmer')?.classList.add('active');
+        }
+      });
+    }, { threshold: 0.3 });
+    sceneObserver.observe(scene);
 
-    // Login panel
+    /* =========================
+       Floating bottle subtle speed adjust for mobile
+       ========================= */
+    (function adaptFloat(){
+      const img = document.querySelector('.bottle');
+      if(!img) return;
+      const dt = window.matchMedia("(max-width:420px)").matches ? 8.8 : 6.6;
+      img.style.animationDuration = dt + 's';
+    })();
+
+    /* =========================
+       Login panel: open/close and success animation (glass)
+       ========================= */
     const toggle = $('#login-toggle');
     const panel = $('#login-panel');
-    const panelInner = panel && panel.querySelector('.panel-inner');
+    const panelInner = panel?.querySelector('.panel-inner');
     const loginClose = $('#login-close');
     const loginForm = $('#login-form');
     const loginMsg = $('#login-message');
     const demoBtn = $('#demo-login');
-    let loginOpen = false;
+    let opened = false;
 
-    function openLogin() {
-      if (!panel) return;
-      panel.classList.add('open');
-      toggle && toggle.setAttribute('aria-expanded','true');
-      panel.setAttribute('aria-hidden','false');
-      setTimeout(()=>panel.querySelector('input')?.focus(), 260);
-      loginOpen = true;
-    }
-    function closeLogin() {
-      if (!panel) return;
-      panel.classList.remove('open');
-      toggle && toggle.setAttribute('aria-expanded','false');
-      panel.setAttribute('aria-hidden','true');
-      panelInner && panelInner.classList.remove('success');
-      toggle && toggle.focus();
-      loginOpen = false;
-    }
+    function openPanel(){ if(opened) return; panel.classList.add('open'); toggle.setAttribute('aria-expanded','true'); panel.setAttribute('aria-hidden','false'); opened=true; setTimeout(()=>panel.querySelector('input')?.focus(),260) }
+    function closePanel(){ if(!opened) return; panel.classList.remove('open'); toggle.setAttribute('aria-expanded','false'); panel.setAttribute('aria-hidden','true'); panelInner.classList.remove('success'); opened=false; toggle.focus(); }
 
-    toggle && toggle.addEventListener('click', ()=> loginOpen ? closeLogin() : openLogin());
-    loginClose && loginClose.addEventListener('click', closeLogin);
-    document.addEventListener('keydown', (e)=> { if (e.key === 'Escape' && loginOpen) closeLogin(); });
+    toggle && toggle.addEventListener('click', ()=> opened ? closePanel() : openPanel());
+    loginClose && loginClose.addEventListener('click', closePanel);
+    document.addEventListener('keydown', e => { if(e.key==='Escape' && opened) closePanel(); });
 
-    if (loginForm) {
-      loginForm.addEventListener('submit', (e) => {
+    if(loginForm){
+      loginForm.addEventListener('submit', (e)=> {
         e.preventDefault();
-        if (!loginMsg) return;
         loginMsg.textContent = '';
-        const email = loginForm.email?.value?.trim() || '';
-        const pass = loginForm.password?.value || '';
-
-        if (!email) return loginMsg.textContent = 'Enter email';
-        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return loginMsg.textContent = 'Enter a valid email';
-        if (!pass || pass.length < 6) return loginMsg.textContent = 'Password must be at least 6 characters';
-
-        loginForm.querySelector('.submit').disabled = true;
-        loginMsg.textContent = 'Signing in…';
-
-        setTimeout(()=> {
-          loginMsg.textContent = 'Welcome back!';
-          panelInner && panelInner.classList.add('success');
-          setTimeout(()=> {
-            loginForm.reset();
-            loginForm.querySelector('.submit').disabled = false;
-            loginMsg.textContent = '';
-            closeLogin();
-          }, 650);
-        }, 800);
+        const email = loginForm.email?.value.trim()||'';
+        const pass = loginForm.password?.value||'';
+        if(!email) return loginMsg.textContent='Enter email';
+        if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return loginMsg.textContent='Enter valid email';
+        if(!pass || pass.length<6) return loginMsg.textContent='Password must be 6+ chars';
+        loginForm.querySelector('button[type="submit"]').disabled=true;
+        loginMsg.textContent='Signing in…';
+        setTimeout(()=>{ loginMsg.textContent='Welcome back!'; panelInner.classList.add('success'); setTimeout(()=>{ loginForm.reset(); loginForm.querySelector('button[type="submit"]').disabled=false; loginMsg.textContent=''; closePanel(); },650) },800);
       });
     }
+    demoBtn && demoBtn.addEventListener('click', ()=> { if(!loginForm) return; loginForm.email.value='demo@local'; loginForm.password.value='demopass'; loginForm.querySelector('button[type="submit"]')?.animate([{transform:'scale(1)'},{transform:'scale(1.06)'},{transform:'scale(1)'}],{duration:300}); setTimeout(()=> loginForm.dispatchEvent(new Event('submit',{cancelable:true})),260) });
 
-    demoBtn && demoBtn.addEventListener('click', ()=> {
-      if (!loginForm) return;
-      loginForm.email.value = 'demo@local';
-      loginForm.password.value = 'demopass';
-      loginForm.querySelector('.submit')?.animate([{ transform: 'scale(1)' }, { transform: 'scale(1.06)' }, { transform: 'scale(1)' }], { duration: 300 });
-      setTimeout(()=> loginForm.dispatchEvent(new Event('submit', { cancelable: true })), 260);
+    // quick-action scroll to contact
+    $('#quick-action')?.addEventListener('click', ()=> location.href='#contact');
+
+    /* =========================
+       Video prototype: client-side store (localStorage)
+       - Upload, preview, edit, delete, download (blobs)
+       ========================= */
+    const STORE_KEY = 'video_app_store_v2';
+    let store = JSON.parse(localStorage.getItem(STORE_KEY) || '[]');
+
+    const profilePick = $('#profile-pick');
+    const profilePreview = $('#profile-preview');
+    const profileData = localStorage.getItem('video_profile_pic');
+    profilePreview.src = profileData || 'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="120" height="120"><rect width="100%" height="100%" fill="%230b1020"/><text x="50%" y="55%" fill="%23fff" font-size="40" font-family="Arial" dominant-baseline="middle" text-anchor="middle">👤</text></svg>';
+
+    profilePick && profilePick.addEventListener('change', async (e)=>{
+      const f = e.target.files && e.target.files[0]; if(!f) return;
+      const data = await fileToDataURL(f);
+      profilePreview.src = data; localStorage.setItem('video_profile_pic', data);
     });
 
-    // Contact form notice (let HTML submit)
-    const contactForm = $('#contact-form');
-    if (contactForm) {
-      contactForm.addEventListener('submit', (e)=> {
-        // optionally show small toast before actual submit
-        setTimeout(()=> { try { alert('Message submitted (Formspree endpoint).'); } catch (err) {} }, 180);
+    // upload modal elements
+    const openUpload = $('#open-upload');
+    const uploadModal = $('#upload-modal');
+    const uploadClose = $('#upload-close');
+    const uploadCancel = $('#upload-cancel');
+    const uploadForm = $('#upload-form');
+    const videoFileInput = $('#video-file');
+    const thumbInput = $('#thumb-file');
+    const titleInput = $('#video-title-input');
+    const descInput = $('#video-desc');
+    const uploadProgress = $('#upload-progress');
+    const uploadBar = $('#upload-bar');
+    const videosGrid = $('#videos-grid');
+
+    const playerModal = $('#player-modal');
+    const playerClose = $('#player-close');
+    const playerVideo = $('#player-video');
+    const playerTitle = $('#player-title');
+    const playerDesc = $('#player-desc');
+    const downloadLink = $('#download-link');
+    const playerEdit = $('#player-edit');
+    const playerDelete = $('#player-delete');
+
+    function saveStore(){ localStorage.setItem(STORE_KEY, JSON.stringify(store)) }
+    function fileToDataURL(file){ return new Promise((res,rej)=>{ const r=new FileReader(); r.onload=()=>res(r.result); r.onerror=rej; r.readAsDataURL(file) }) }
+
+    function renderGrid(){
+      videosGrid.innerHTML = '';
+      if(store.length===0){ videosGrid.innerHTML = '<div style="color:var(--muted);padding:12px">No videos yet. Upload one to demo.</div>'; return; }
+      store.forEach((v, idx)=>{
+        const card = document.createElement('article'); card.className='vid-card';
+        card.innerHTML = `<div class="vid-thumb">${ v.thumb ? `<img src="${v.thumb}" alt="${escapeHtml(v.title)}">` : `<video src="${v.preview}" muted playsinline></video>` }</div>
+          <h4 style="margin:10px 0 6px;color:var(--white)">${escapeHtml(v.title)}</h4>
+          <p style="color:var(--muted);margin:0 0 8px">${escapeHtml(v.description||'')}</p>
+          <div style="display:flex;gap:8px"><button class="btn ghost view-btn" data-i="${idx}">View</button><button class="btn ghost edit-btn" data-i="${idx}">Edit</button><button class="btn ghost del-btn" data-i="${idx}">Delete</button></div>`;
+        videosGrid.appendChild(card);
+        const vid = card.querySelector('video'); if(vid){ vid.addEventListener('mouseenter', ()=> vid.play()); vid.addEventListener('mouseleave', ()=> { vid.pause(); vid.currentTime = 0 }); }
+      });
+      $$('.view-btn').forEach(b=>b.addEventListener('click', ()=> openPlayer(Number(b.dataset.i))));
+      $$('.edit-btn').forEach(b=>b.addEventListener('click', ()=> openEdit(Number(b.dataset.i))));
+      $$('.del-btn').forEach(b=>b.addEventListener('click', ()=> { if(confirm('Delete this video?')){ store.splice(Number(b.dataset.i),1); saveStore(); renderGrid(); } }));
+    }
+
+    function openPlayer(i){
+      const item = store[i]; if(!item) return alert('Missing');
+      playerVideo.src = item.preview; playerTitle.textContent = item.title; playerDesc.textContent = item.description || '';
+      downloadLink.href = item.preview; downloadLink.download = (item.title||'video') + '.mp4';
+      playerEdit.onclick = ()=> openEdit(i);
+      playerDelete.onclick = ()=> { if(!confirm('Delete?')) return; store.splice(i,1); saveStore(); renderGrid(); closePlayer(); }
+      playerModal.style.display = 'flex'; playerVideo.play().catch(()=>{});
+    }
+    function closePlayer(){ playerModal.style.display = 'none'; playerVideo.pause(); playerVideo.src = ''; }
+
+    let editIndex = -1;
+    function openEdit(i){
+      const item = store[i]; if(!item) return;
+      editIndex = i; uploadForm.reset(); titleInput.value = item.title || ''; descInput.value = item.description || ''; uploadModal.style.display='flex';
+    }
+
+    openUpload && openUpload.addEventListener('click', ()=> { editIndex=-1; uploadForm.reset(); uploadProgress.style.display='none'; uploadBar.style.width='0%'; uploadModal.style.display='flex'; });
+    uploadClose && uploadClose.addEventListener('click', ()=> uploadModal.style.display='none');
+    uploadCancel && uploadCancel.addEventListener('click', ()=> uploadModal.style.display='none');
+
+    uploadForm && uploadForm.addEventListener('submit', async (e)=>{
+      e.preventDefault();
+      const file = videoFileInput.files && videoFileInput.files[0]; if(!file && editIndex<0) return alert('Select a video file');
+      const title = titleInput.value.trim() || (file?file.name:'Untitled');
+      const desc = descInput.value.trim();
+      // determine preview URL
+      let previewURL = null;
+      if(file){
+        previewURL = URL.createObjectURL(file);
+      } else if(editIndex>=0){
+        previewURL = store[editIndex].preview;
+      }
+
+      // thumbnail
+      let thumbData = null;
+      if(thumbInput.files && thumbInput.files[0]){
+        thumbData = await fileToDataURL(thumbInput.files[0]);
+      } else if(file){
+        try{ thumbData = await captureThumbnailFromVideo(file) } catch(e){ thumbData = null }
+      } else if(editIndex>=0){
+        thumbData = store[editIndex].thumb || null;
+      }
+
+      // simulate upload progress
+      uploadProgress.style.display='block';
+      uploadBar.style.width='10%'; await wait(180);
+      uploadBar.style.width='40%'; await wait(220 + Math.min(1000, (file?file.size/4000:200)));
+      uploadBar.style.width='78%'; await wait(260);
+      uploadBar.style.width='100%'; await wait(180);
+
+      const item = { id:Date.now() + '-' + Math.floor(Math.random()*9999), title, description:desc, preview:previewURL, thumb:thumbData, created_at:new Date().toISOString() };
+      if(editIndex>=0){ // replace
+        try{ if(store[editIndex] && store[editIndex].preview) URL.revokeObjectURL(store[editIndex].preview) } catch(e){}
+        store[editIndex] = item;
+      } else { store.unshift(item) }
+      saveStore(); renderGrid();
+
+      uploadModal.style.display='none'; uploadProgress.style.display='none'; uploadBar.style.width='0%'; uploadForm.reset();
+    });
+
+    // capture thumbnail function
+    function captureThumbnailFromVideo(file){
+      return new Promise((res,rej)=>{
+        const url = URL.createObjectURL(file);
+        const v = document.createElement('video');
+        v.preload='metadata'; v.src=url; v.muted=true; v.playsInline=true;
+        v.addEventListener('loadeddata', ()=>{
+          try{
+            v.currentTime = Math.min(1, v.duration/3);
+            setTimeout(()=> {
+              const canvas = document.createElement('canvas');
+              canvas.width = Math.min(720, v.videoWidth); canvas.height = Math.round(canvas.width * (v.videoHeight / v.videoWidth || 0.56));
+              const ctx = canvas.getContext('2d'); ctx.drawImage(v,0,0,canvas.width,canvas.height);
+              const data = canvas.toDataURL('image/jpeg',0.78);
+              URL.revokeObjectURL(url);
+              res(data);
+            }, 250);
+          }catch(err){ URL.revokeObjectURL(url); rej(err) }
+        });
+        v.addEventListener('error', e=>{ URL.revokeObjectURL(url); rej(e) });
       });
     }
+
+    // utilities
+    function escapeHtml(s){ return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;') }
+    playerClose && playerClose.addEventListener('click', closePlayer);
+    playerModal && playerModal.addEventListener('click', (e)=> { if(e.target===playerModal) closePlayer(); });
+
+    // init render
+    renderGrid();
+
+    /* =========================
+       Small performance: pause animated images on low-power devices
+       ========================= */
+    const lowPower = navigator.connection && (navigator.connection.saveData || (navigator.connection.effectiveType && /2g|slow-2g/.test(navigator.connection.effectiveType)));
+    if(lowPower){
+      document.querySelectorAll('.bottle-float').forEach(el=> el.style.animationDuration='18s');
+      document.querySelectorAll('.shimmer').forEach(el=> el.style.display='none');
+    }
+
+    // Expose minimal debug
+    window.__INDRI = { store, save: saveStore, render: renderGrid };
 
   })();
   </script>
-<script>
-// VIDEO APP CLIENT-SIDE PROTOTYPE
-(function(){
-  // utilities
-  const $ = s => document.querySelector(s);
-  const $$ = s => Array.from(document.querySelectorAll(s));
-
-  // Elements
-  const openUpload = $('#open-upload');
-  const uploadModal = $('#upload-modal');
-  const uploadClose = $('#upload-close');
-  const uploadCancel = $('#upload-cancel');
-  const uploadForm = $('#upload-form');
-  const videoFileInput = $('#video-file');
-  const thumbInput = $('#thumb-file');
-  const titleInput = $('#video-title-input');
-  const descInput = $('#video-desc');
-  const uploadProgress = $('#upload-progress');
-  const uploadBar = $('#upload-bar');
-  const videosGrid = $('#videos-grid');
-
-  const playerModal = $('#player-modal');
-  const playerClose = $('#player-close');
-  const playerVideo = $('#player-video');
-  const playerTitle = $('#player-title');
-  const playerDesc = $('#player-desc');
-  const downloadLink = $('#download-link');
-  const playerEdit = $('#player-edit');
-  const playerDelete = $('#player-delete');
-
-  const profilePick = $('#profile-pick');
-  const profilePreview = $('#profile-preview');
-
-  // persistent store: localStorage key
-  const STORE_KEY = 'video_app_store_v1';
-  let store = JSON.parse(localStorage.getItem(STORE_KEY) || '[]'); // array of video objects
-
-  // load profile pic from localStorage
-  const profileData = localStorage.getItem('video_profile_pic');
-  if(profileData) profilePreview.src = profileData;
-  else profilePreview.src = 'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="120" height="120"><rect width="100%" height="100%" fill="%230b1020"/><text x="50%" y="55%" fill="%23fff" font-size="40" font-family="Arial" dominant-baseline="middle" text-anchor="middle">👤</text></svg>';
-
-  profilePick && profilePick.addEventListener('change', async (e)=>{
-    const f = e.target.files && e.target.files[0];
-    if(!f) return;
-    // small preview using FileReader
-    const data = await fileToDataURL(f);
-    profilePreview.src = data;
-    localStorage.setItem('video_profile_pic', data);
-  });
-
-  // helpers
-  function fileToDataURL(file){
-    return new Promise((res, rej)=>{
-      const r = new FileReader();
-      r.onload = () => res(r.result);
-      r.onerror = rej;
-      r.readAsDataURL(file);
-    });
-  }
-
-  function saveStore(){
-    localStorage.setItem(STORE_KEY, JSON.stringify(store));
-  }
-
-  // render grid
-  function renderGrid(){
-    videosGrid.innerHTML = '';
-    if(store.length === 0){
-      videosGrid.innerHTML = '<div style="color:var(--muted);padding:12px">No videos yet. Use Upload to add one.</div>';
-      return;
-    }
-    store.forEach((v, idx)=>{
-      const thumb = v.thumb || v.preview || '';
-      const card = document.createElement('article');
-      card.className = 'project-card';
-      card.style.background = 'var(--card)';
-      card.style.padding = '10px';
-      card.style.borderRadius = '10px';
-      card.style.cursor = 'pointer';
-      card.innerHTML = `
-        <div style="height:140px;overflow:hidden;border-radius:8px;display:flex;align-items:center;justify-content:center;background:#000">
-          ${ thumb ? `<img src="${thumb}" alt="${escapeHtml(v.title)}" style="width:100%;height:100%;object-fit:cover">` : `<video src="${v.preview}" style="width:100%;height:100%;object-fit:cover" muted playsinline></video>`}
-        </div>
-        <h4 style="margin:8px 0 4px;color:#fff">${escapeHtml(v.title)}</h4>
-        <p style="margin:0;color:var(--muted);font-size:0.92rem;height:36px;overflow:hidden">${escapeHtml(v.description||'')}</p>
-        <div style="display:flex;gap:8px;margin-top:8px">
-          <button class="btn ghost view-btn" data-idx="${idx}">View</button>
-          <button class="btn ghost edit-btn" data-idx="${idx}">Edit</button>
-          <button class="btn ghost del-btn" data-idx="${idx}">Delete</button>
-        </div>
-      `;
-      videosGrid.appendChild(card);
-
-      // start thumbnail video playback for preview when available
-      const vid = card.querySelector('video');
-      if(vid){
-        vid.addEventListener('mouseenter', ()=> vid.play());
-        vid.addEventListener('mouseleave', ()=> { vid.pause(); vid.currentTime = 0; });
-      }
-    });
-
-    // wire up buttons
-    $$('.view-btn').forEach(b => b.addEventListener('click', (e)=>{
-      const i = Number(b.getAttribute('data-idx'));
-      openPlayer(i);
-    }));
-    $$('.edit-btn').forEach(b => b.addEventListener('click', (e)=>{
-      const i = Number(b.getAttribute('data-idx'));
-      openEdit(i);
-    }));
-    $$('.del-btn').forEach(b => b.addEventListener('click', (e)=>{
-      const i = Number(b.getAttribute('data-idx'));
-      if(confirm('Delete this video?')){ store.splice(i,1); saveStore(); renderGrid(); }
-    }));
-  }
-
-  // open player for index
-  function openPlayer(i){
-    const item = store[i];
-    if(!item) return alert('Item not found');
-    playerVideo.src = item.preview;
-    playerTitle.textContent = item.title;
-    playerDesc.textContent = item.description || '';
-    // set download link
-    downloadLink.href = item.preview;
-    downloadLink.download = (item.title || 'video') + '.mp4';
-    // set edit/delete buttons (closure)
-    playerEdit.onclick = () => { openEdit(i); };
-    playerDelete.onclick = () => {
-      if(!confirm('Delete this video?')) return;
-      store.splice(i,1); saveStore(); renderGrid(); closePlayer();
-    };
-    playerModal.style.display = 'flex';
-    playerVideo.play().catch(()=>{});
-  }
-
-  function closePlayer(){
-    playerModal.style.display = 'none';
-    playerVideo.pause();
-    playerVideo.src = '';
-  }
-
-  // editing: populate upload modal with existing data
-  let editIndex = -1;
-  function openEdit(i){
-    const item = store[i];
-    if(!item) return;
-    editIndex = i;
-    // show modal and populate
-    uploadModal.style.display = 'flex';
-    titleInput.value = item.title || '';
-    descInput.value = item.description || '';
-    // cannot prefill file inputs for security; user must re-upload if they want to change file
-    uploadForm.scrollIntoView({behavior:'smooth'});
-  }
-
-  // open upload modal
-  openUpload.addEventListener('click', ()=> {
-    editIndex = -1;
-    uploadForm.reset();
-    uploadProgress.style.display = 'none';
-    uploadBar.style.width = '0%';
-    uploadModal.style.display = 'flex';
-  });
-  uploadClose.addEventListener('click', ()=> uploadModal.style.display = 'none');
-  uploadCancel.addEventListener('click', ()=> uploadModal.style.display = 'none');
-
-  // handle upload form submit (simulate upload then store)
-  uploadForm.addEventListener('submit', async (e)=>{
-    e.preventDefault();
-    const file = videoFileInput.files && videoFileInput.files[0];
-    if(!file) return alert('Select a video file first');
-    const title = titleInput.value.trim() || file.name;
-    const desc = descInput.value.trim();
-
-    // read file to blob URL for preview/download (in real app, upload to server)
-    const blobURL = URL.createObjectURL(file);
-
-    // optional thumbnail
-    let thumbData = null;
-    if(thumbInput.files && thumbInput.files[0]){
-      thumbData = await fileToDataURL(thumbInput.files[0]);
-    } else {
-      // try to auto-generate thumbnail from first frame (best-effort)
-      try {
-        thumbData = await captureThumbnailFromVideo(file);
-      } catch(err){ thumbData = null; }
-    }
-
-    // simulate upload progress
-    uploadProgress.style.display = 'block';
-    uploadBar.style.width = '6%';
-    await waitMs(200);
-    uploadBar.style.width = '30%';
-    await waitMs(300 + Math.min(1200, file.size/3000));
-    uploadBar.style.width = '70%';
-    await waitMs(300);
-    uploadBar.style.width = '100%';
-    await waitMs(180);
-
-    // create item and save to store
-    const newItem = {
-      id: Date.now() + '-' + Math.floor(Math.random()*9999),
-      title,
-      description: desc,
-      preview: blobURL,
-      thumb: thumbData,
-      size: file.size,
-      created_at: new Date().toISOString()
-    };
-
-    if(editIndex >= 0){
-      // replace (keep same preview if user didn't upload new file)
-      const old = store[editIndex];
-      // revoke old blob to avoid leaks
-      try { if(old && old.preview) URL.revokeObjectURL(old.preview); } catch(e){}
-      store[editIndex] = newItem;
-    } else {
-      store.unshift(newItem); // newest first
-    }
-    saveStore();
-    renderGrid();
-
-    // reset UI
-    uploadModal.style.display = 'none';
-    uploadProgress.style.display = 'none';
-    uploadBar.style.width = '0%';
-    uploadForm.reset();
-  });
-
-  // helper: capture thumbnail from video file using <video> + canvas (best-effort on modern browsers)
-  function captureThumbnailFromVideo(file){
-    return new Promise((resolve, reject)=>{
-      const url = URL.createObjectURL(file);
-      const v = document.createElement('video');
-      v.preload = 'metadata';
-      v.src = url;
-      v.muted = true;
-      v.playsInline = true;
-      v.currentTime = 0.5;
-      v.addEventListener('loadeddata', ()=>{
-        try {
-          const canvas = document.createElement('canvas');
-          canvas.width = Math.min(720, v.videoWidth);
-          canvas.height = Math.round(canvas.width * (v.videoHeight / v.videoWidth));
-          const ctx = canvas.getContext('2d');
-          ctx.drawImage(v, 0, 0, canvas.width, canvas.height);
-          const data = canvas.toDataURL('image/jpeg', 0.8);
-          URL.revokeObjectURL(url);
-          resolve(data);
-        } catch(err){ URL.revokeObjectURL(url); reject(err); }
-      });
-      v.addEventListener('error', err => { URL.revokeObjectURL(url); reject(err); });
-    });
-  }
-
-  // utilities
-  function escapeHtml(str){ return String(str || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
-  function waitMs(ms){ return new Promise(res=>setTimeout(res, ms)); }
-
-  // player close
-  playerClose.addEventListener('click', closePlayer);
-  playerModal.addEventListener('click', (e)=> { if(e.target === playerModal) closePlayer(); });
-
-  // init
-  renderGrid();
-
-})();
-</script>
 </body>
 </html>
 ```0
