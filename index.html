@@ -3,13 +3,13 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>Simple Site - YOUR_NAME</title>
+  <title>Simple Site - vimleshxdev</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <header>
-    <h1>VIMLESH</h1>
-    <p>Simple personal site — made with Termux.</p>
+    <h1>vimleshxdev</h1>
+    <p class="subtitle">Simple personal site — made with Termux.</p>
   </header>
 
   <main>
@@ -27,13 +27,41 @@
 
     <section id="contact">
       <h2>Contact</h2>
-      <p>Email: vimleshjnv1@gmail.com</p>
+      <p>Email: your-email@example.com</p>
     </section>
   </main>
 
   <footer>
-    <p>© <span id="year"></span> YOUR_NAME</p>
+    <p>© <span id="year"></span> vimleshxdev</p>
   </footer>
+
+  <!-- LOGIN BUTTON + PANEL -->
+  <button id="login-toggle" aria-expanded="false" aria-controls="login-panel" title="Open login">
+    <span class="icon">🔒</span>
+  </button>
+
+  <div id="login-panel" class="login-panel" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="login-title">
+    <div class="panel-inner">
+      <button id="login-close" class="close" aria-label="Close login">✕</button>
+      <h3 id="login-title">Sign in</h3>
+
+      <form id="login-form" novalidate>
+        <label for="email">Email</label>
+        <input id="email" name="email" type="email" inputmode="email" placeholder="you@example.com" required>
+
+        <label for="password">Password</label>
+        <input id="password" name="password" type="password" placeholder="••••••••" required minlength="6">
+
+        <div class="actions">
+          <button type="submit" class="submit">Sign in</button>
+          <button type="button" id="demo-login" class="ghost">Demo</button>
+        </div>
+
+        <div id="login-message" class="login-message" aria-live="polite"></div>
+      </form>
+    </div>
+    <div class="panel-shadow" aria-hidden="true"></div>
+  </div>
 
   <script src="main.js"></script>
 </body>
